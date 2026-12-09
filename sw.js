@@ -1,5 +1,5 @@
 /* Khi có mạng: luôn lấy bản mới nhất. Khi mất mạng: dùng bản đã lưu trong máy. */
-const CACHE = 'bvh-cd-af151fd1';
+const CACHE = 'bvh-cd-973de30f';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(u => fetch(u, { cache: 'reload' }).then(r => { if (r.ok) return c.put(u, r); })))).then(() => self.skipWaiting()));
