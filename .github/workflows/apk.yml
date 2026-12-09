@@ -88,22 +88,22 @@ jobs:
           if [ -n "$KS_B64" ]; then
             echo "$KS_B64" | base64 -d > ks.jks
             "$BT/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
-            "$BT/apksigner" sign --ks ks.jks --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out ../dist/BeVuiHoc-1.0.${GITHUB_RUN_NUMBER}.apk aligned.apk
-            "$BT/apksigner" verify ../dist/BeVuiHoc-1.0.${GITHUB_RUN_NUMBER}.apk
+            "$BT/apksigner" sign --ks ks.jks --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk aligned.apk
+            "$BT/apksigner" verify ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk
             # Tệp .aab để tải lên CH Play (ký bằng cùng khóa, dùng làm "khóa tải lên")
-            cp android/app/build/outputs/bundle/release/app-release.aab ../dist/BeVuiHoc-1.0.${GITHUB_RUN_NUMBER}.aab
-            jarsigner -keystore ks.jks -storepass "$KS_PASS" -keypass "$KEY_PASS" -sigalg SHA256withRSA -digestalg SHA-256 ../dist/BeVuiHoc-1.0.${GITHUB_RUN_NUMBER}.aab "$KEY_ALIAS"
+            cp android/app/build/outputs/bundle/release/app-release.aab ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.aab
+            jarsigner -keystore ks.jks -storepass "$KS_PASS" -keypass "$KEY_PASS" -sigalg SHA256withRSA -digestalg SHA-256 ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.aab "$KEY_ALIAS"
             rm -f ks.jks aligned.apk
             echo "SIGNED=1" >> $GITHUB_ENV
           else
             echo "::warning::Chưa có khóa ký trong Secrets: tạo bản debug (không cài đè lên được các bản sau)"
-            cp android/app/build/outputs/apk/debug/app-debug.apk ../dist/BeVuiHoc-1.0.${GITHUB_RUN_NUMBER}-debug.apk
+            cp android/app/build/outputs/apk/debug/app-debug.apk ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}-debug.apk
             echo "SIGNED=0" >> $GITHUB_ENV
           fi
 
       - uses: actions/upload-artifact@v4
         with:
-          name: BeVuiHoc-apk-aab
+          name: CuHocGioi-apk-aab
           path: dist/*
 
       - name: Đăng lên Releases
@@ -111,7 +111,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Bé Vui Học 1.0.${{ github.run_number }}
+          name: Cú Học Giỏi 1.0.${{ github.run_number }}
           body: |
             Bản APK cho Android. Tải tệp .apk bên dưới, mở trên điện thoại và cho phép cài từ nguồn này.
             (Tệp .aab chỉ dùng để tải lên CH Play, không cài trực tiếp được.)

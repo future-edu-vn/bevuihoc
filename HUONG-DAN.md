@@ -1,4 +1,4 @@
-# Hướng dẫn cài đặt Bé Vui Học cho phụ huynh
+# Hướng dẫn cài đặt Cú Học Giỏi cho phụ huynh
 
 Trong app cũng có trang này: **Trang chủ → 📲 Cài đặt & giọng đọc**. Trang tự nhận biết máy và có nút thử giọng.
 
@@ -6,7 +6,7 @@ Trong app cũng có trang này: **Trang chủ → 📲 Cài đặt & giọng đ�
 
 | Thiết bị | Cách cài |
 |---|---|
-| **Android (khuyên dùng APK)** | Mở [trang tải APK](https://github.com/future-edu-vn/bevuihoc/releases/latest) → tải tệp `BeVuiHoc-….apk` → mở tệp → **Cài đặt**. Nếu máy hỏi, cho phép *cài ứng dụng không rõ nguồn gốc* từ trình duyệt hoặc trình quản lý tệp. Nếu Android cảnh báo “không an toàn”, bấm **Vẫn cài đặt** (do app không tải từ CH Play) |
+| **Android (khuyên dùng APK)** | Mở [trang tải APK](https://github.com/future-edu-vn/bevuihoc/releases/latest) → tải tệp `CuHocGioi-….apk` → mở tệp → **Cài đặt**. Nếu máy hỏi, cho phép *cài ứng dụng không rõ nguồn gốc* từ trình duyệt hoặc trình quản lý tệp. Nếu Android cảnh báo “không an toàn”, bấm **Vẫn cài đặt** (do app không tải từ CH Play) |
 | **Android (dùng web)** | Mở https://future-edu-vn.github.io/bevuihoc/ bằng **Chrome** → menu **⋮** → **Thêm vào màn hình chính** |
 | **iPhone / iPad** | Mở https://future-edu-vn.github.io/bevuihoc/ bằng **Safari** → nút **Chia sẻ ⬆️** → **Thêm vào Màn hình chính** |
 | **Máy tính** | Mở link web bằng **Chrome** hoặc **Edge** → biểu tượng **Cài đặt ứng dụng ⊕** cuối thanh địa chỉ |
@@ -37,7 +37,7 @@ Sau khi cài giọng, **đóng hẳn app rồi mở lại**, vào **📲 Cài đ
 App **không có tài khoản** và không gửi dữ liệu lên mạng, nên tiến độ nằm trên từng máy.
 
 1. Máy cũ: **Góc phụ huynh → Sao lưu / chuyển máy → Tải file sao lưu**.
-2. Gửi tệp `sao-luu-be-vui-hoc-….json` sang máy mới (Zalo, Gmail, Google Drive, AirDrop).
+2. Gửi tệp `sao-luu-cu-hoc-gioi-….json` sang máy mới (Zalo, Gmail, Google Drive, AirDrop).
 3. Máy mới: **Góc phụ huynh → Nhập file sao lưu** → chọn tệp. Tiến độ trên máy mới sẽ được thay bằng tệp này.
 
 Nên tải file sao lưu khoảng mỗi tháng một lần, vì xóa dữ liệu trình duyệt hoặc gỡ app sẽ mất tiến độ.

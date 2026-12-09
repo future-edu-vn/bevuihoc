@@ -1,11 +1,13 @@
-# Bé Vui Học
+# Cú Học Giỏi
 
 Ứng dụng luyện tập **Toán, Tiếng Việt, Tiếng Anh lớp 1–5** cho học sinh tiểu học, chủ đề bám theo chương trình
 bộ sách Kết nối tri thức với cuộc sống và Tiếng Anh Global Success.
 
 - **Dùng trên web:** https://future-edu-vn.github.io/bevuihoc/ (mở trên iPad/điện thoại → Thêm vào Màn hình chính)
 - **Android:** tải tệp `.apk` ở mục [Releases](https://github.com/future-edu-vn/bevuihoc/releases)
+- 4 trò chơi vận động (câu cá, bắn bóng bay, đập chuột chũi, đua xe) dùng chung kho câu hỏi của từng bài.
 - Miễn phí, không quảng cáo, không tài khoản, chạy được khi mất mạng.
+- Trước đây có tên “Bé Vui Học”; đổi tên ngày 09/12/2026 để tránh trùng với sản phẩm khác.
 - **Hướng dẫn cài đặt, cài giọng đọc, chuyển máy:** [HUONG-DAN.md](HUONG-DAN.md)
 
 ## Quyền riêng tư

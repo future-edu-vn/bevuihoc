@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#FFF7E8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Bé Vui Học</title>
+<title>Cú Học Giỏi</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Bé Vui Học">
+<meta name="apple-mobile-web-app-title" content="Cú Học Giỏi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
@@ -246,6 +246,37 @@ h2{margin:.3em 0}
 .kpd{display:flex;justify-content:center;align-items:center;gap:10px;margin:4px 0 14px}
 .kdisp{min-width:200px;min-height:66px;background:#fff;border:3px dashed #CFC8F5;border-radius:18px;font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:4px 18px}
 .kdisp.right{border-color:var(--green);background:#DFF7E9}.kdisp.shake{animation:shake .4s}.kdisp.show{border-color:var(--pri);color:var(--pri-d)}
+.arq{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:10px 14px;box-shadow:var(--sh);margin-bottom:10px;min-height:64px}
+.arq .qtext{flex:1;font-size:21px;font-weight:800;text-align:center}.arq .qtext .fig svg{max-height:150px;width:auto}
+.arq .arb{font-size:36px;animation:bob 2s infinite}.arpic{font-size:54px;line-height:1}.arpic img{height:64px}
+.arf{position:relative;height:min(56vh,520px);min-height:330px;border-radius:24px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.arf .tg{position:absolute;left:0;top:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;color:#2B2A4C}
+.arf .tg .lb{background:#fff;border-radius:12px;padding:4px 10px;font-size:20px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.arf .tg.miss{animation:shake .4s}.arf .tg.hit{animation:pop .5s;filter:drop-shadow(0 0 14px #FFE066)}
+.arf .tg.glow .lb{outline:4px solid #FFC83D;animation:pulse 1s infinite}
+.arf.fish{background:linear-gradient(#7CC6FF,#2E86DE)}
+.arf.fish:after{content:'🌿 🪸 🌿 🐚 🌿 🪸';position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:12px;pointer-events:none}
+.arf .fish{width:150px;height:68px;border-radius:50% 45% 45% 50%;background:var(--fc);box-shadow:inset -8px -6px 0 rgba(0,0,0,.12)}
+.arf .fish:before{content:'';position:absolute;right:-26px;top:14px;border:20px solid transparent;border-left:30px solid var(--fc)}
+.arf .fish:after{content:'';position:absolute;left:20px;top:18px;width:12px;height:12px;border-radius:50%;background:#2B2A4C;box-shadow:0 0 0 4px #fff}
+.arf .fish.left{transform-origin:center}.arf .fish.left:before{right:auto;left:-26px;border-left:20px solid transparent;border-right:30px solid var(--fc)}.arf .fish.left:after{left:auto;right:20px}
+.arf.balloon{background:linear-gradient(#BFE6FF,#FFF4D6)}
+.arf .balloon{width:84px;height:100px;border-radius:50% 50% 46% 46%;background:var(--bc);box-shadow:inset -10px -10px 0 rgba(0,0,0,.12)}
+.arf .balloon:after{content:'';position:absolute;bottom:-46px;left:41px;width:2px;height:46px;background:#7a7690}
+.arf .balloon .lb{font-size:18px;padding:3px 7px}.arf .balloon.pop{opacity:0;transform:scale(1.4)!important;transition:.3s}
+.arf.mole{background:linear-gradient(#9BE07A,#5FB548);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:8px;padding:14px}
+.arf .hole{position:relative;overflow:hidden;border-radius:50% 50% 18px 18px / 30% 30% 18px 18px}
+.arf .hole:after{content:'';position:absolute;left:8%;right:8%;bottom:6px;height:34px;border-radius:50%;background:#4A2F1B;z-index:2}
+.arf .mole{position:absolute;left:50%;top:auto;bottom:-120px;width:96px;height:110px;margin-left:-48px;border-radius:48px 48px 20px 20px;background:#B07A4A;transition:bottom .25s;flex-direction:column;z-index:1}
+.arf .mole:before{content:'🐹';font-size:40px;line-height:1}.arf .mole.up{bottom:14px}.arf .mole .lb{font-size:17px;padding:2px 6px;max-width:92px}
+.arf.race{background:#5FB548}
+.arf .road{position:absolute;left:4%;right:4%;top:0;bottom:0;background:#55575f;display:flex;justify-content:space-evenly}
+.arf .road i{width:6px;background:repeating-linear-gradient(#fff 0 26px,transparent 26px 52px)}
+.arf .car{position:absolute;bottom:18px;font-size:58px;transform:rotate(-90deg);transition:left .2s;z-index:3}
+.arf .gate{width:30%;height:58px;background:#FFC83D;border-radius:14px;box-shadow:0 4px 0 #d49b00}
+.arf .gate .lb{background:transparent;box-shadow:none;font-size:21px}
+.buddies{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.buddies button{font-size:42px;height:70px;border-radius:18px;background:#F4F1FF}.buddies button.on{outline:4px solid var(--pri)}
+.hello-card .mascot{cursor:pointer}
 .kpad .kwide{grid-column:1/-1}
 .powoffer{background:linear-gradient(135deg,#FFF4C2,#FFE0F0);border-radius:22px;padding:16px;margin:14px 0;box-shadow:var(--sh);text-align:center}
 .powoffer .pwi{font-size:46px;animation:pulse 1.2s infinite}
@@ -1527,7 +1558,7 @@ const TOPICS = {}; let ALLW = [];
 Object.values(GRADES).flat().forEach(t => TOPICS[t.id] = t);
 
 /* ---------- state ---------- */
-const APP_VERSION = 'cd-2026.12.09b';
+const APP_VERSION = 'cd-2026.12.09c';
 const KEY = 'beVuiHocCongDong_v1';
 const DEF = { name: '', stars: 0, starsEver: 0, p: {}, recent: [], days: {}, streak: { last: '', count: 0 }, custom: '', lastBackup: 0, firstUse: 0, dEn: {}, dMa: {}, dVi: {}, balDay: '', power: 0, chests: 0, settings: { rate: 0.8, n: 8, sound: true, easy: false, voice: '', breakMin: 30, goal: 15, rotate: 'soft', grade: 3 } };
 function fresh() { return JSON.parse(JSON.stringify(DEF)); }
@@ -1875,17 +1906,18 @@ function home() {
     return `<div class="mis" style="--c:${s.color}"><span class="mic">${s.icon}</span><b>${s.name}</b><div class="pb"><i style="width:${pct}%;background:${s.color}"></i></div><small>${m >= g ? '✅ Đã đủ' : `${m}/${g} phút`}</small></div>`;
   }).join('');
   const sub = { en: `${learnedIn(ALLW)} từ đã thuộc`, ma: maSummary(), vi: viSummary() };
-  view('Bé Vui Học', `
-    <div class="hello-card"><div class="mascot">🦉</div><div><div class="hi">Chào ${S.name ? esc(S.name) : 'con'}! 👋</div><div class="sub">${levelInfo().icon} Cấp ${levelInfo().n} · ${levelInfo().name}</div></div></div>
+  view('Cú Học Giỏi', `
+    <div class="hello-card"><div class="mascot" id="buddy" title="Đổi bạn đồng hành">${buddyEmoji()}</div><div><div class="hi">Chào ${S.name ? esc(S.name) : 'con'}! 👋</div><div class="sub">${levelInfo().icon} Cấp ${levelInfo().n} · ${levelInfo().name}</div></div></div>
     <div class="stats"><div>🔥<b>${streakNow()}</b><span>ngày liên tiếp${S.freeze ? ' · 🧊' + S.freeze : ''}</span></div><div>📚<b>${learnedAll()}</b><span>bài đã thuộc</span></div><div>🏆<b>${ownedCount()}</b><span>nhãn dán</span></div></div>
     <div class="mission"><div class="mh"><b>🎯 Nhiệm vụ hôm nay</b><small>Mỗi môn ${g} phút · đủ cả 3 môn được +5 ⭐</small></div><div class="mrow">${mis}</div>
       ${S.balDay === today() ? '<div class="okbal">🌈 Hôm nay con đã học đều cả 3 môn. Giỏi quá!</div>' : ''}</div>
     ${nearENHtml()}
     <div class="sgrid">${Object.entries(SUBJECTS).map(([k, s]) => `<button class="scard" data-sub="${k}" style="--c:${s.color}">${k === nx && S.balDay !== today() ? '<span class="rib">Nên học tiếp</span>' : ''}<span class="ic">${s.icon}</span><b>${s.name}</b><small>${sub[k]}</small></button>`).join('')}</div>
-    <div class="row2"><button class="soft" id="stk">🏆 Bộ sưu tập${canBuy() ? ' <span class="dot">🎁</span>' : ''}</button><button class="soft" id="guide">📘 Hướng dẫn</button><button class="soft" id="setup">📲 Cài đặt & giọng đọc${!voiceOk().en || !voiceOk().vi ? ' <span class="dot">🔇</span>' : ''}</button><button class="soft" id="about">ℹ️ Giới thiệu</button><button class="soft" id="par">👨‍👩‍👦 Góc phụ huynh${needBackup() ? ' <span class="dot">🔔</span>' : ''}</button></div>`);
+    <div class="row2"><button class="soft" id="stk">🏆 Bộ sưu tập${canBuy() ? ' <span class="dot">🎁</span>' : ''}</button><button class="soft" id="guide">📘 Hướng dẫn</button>${canFull() ? '<button class="soft" id="fsb">⛶ Toàn màn hình</button>' : ''}<button class="soft" id="setup">📲 Cài đặt & giọng đọc${!voiceOk().en || !voiceOk().vi ? ' <span class="dot">🔇</span>' : ''}</button><button class="soft" id="about">ℹ️ Giới thiệu</button><button class="soft" id="par">👨‍👩‍👦 Góc phụ huynh${needBackup() ? ' <span class="dot">🔔</span>' : ''}</button></div>`);
   $$('[data-sub]').forEach(b => b.onclick = () => enterSubj(b.dataset.sub));
   if (!S.gradeSet && !document.querySelector('.overlay')) askGrade();
-  $('#stk').onclick = () => stickers(home); $('#par').onclick = parentGate; $('#guide').onclick = guideEN; $('#about').onclick = aboutApp; $('#setup').onclick = () => setupGuide(home);
+  $('#stk').onclick = () => stickers(home); $('#par').onclick = parentGate; $('#buddy').onclick = () => pickBuddy(home); if ($('#fsb')) $('#fsb').onclick = toggleFull;
+  $('#guide').onclick = guideEN; $('#about').onclick = aboutApp; $('#setup').onclick = () => setupGuide(home);
   onHome = true; restoreTo(SCR.home || 0); fabKid();
 }
 
@@ -2557,12 +2589,13 @@ function maHub(g) {
     ${subjBar('ma')}
     ${gradeTabs(g, 'mgt')}
     ${due ? `<button class="cta" id="mrev">⭐ Ôn bảng nhân, chia<small>${due} phép tính đến hạn ôn</small></button>` : ''}
-    <div class="row2"><button class="primary" id="mmix" style="background:#3DA5FF;box-shadow:0 6px 0 #1F7FD1">🎯 Thử thách lớp ${g}</button>${g === 3 ? '<button class="soft" id="mtab">📋 Bảng cửu chương</button>' : ''}<button class="soft" id="mpow">⚡ Câu hỏi nâng cao</button></div>
+    <div class="row2"><button class="primary" id="mmix" style="background:#3DA5FF;box-shadow:0 6px 0 #1F7FD1">🎯 Thử thách lớp ${g}</button><button class="primary" id="marc" style="background:#FF6FA8;box-shadow:0 6px 0 #D94F86">🎪 Trò chơi vui</button>${g === 3 ? '<button class="soft" id="mtab">📋 Bảng cửu chương</button>' : ''}<button class="soft" id="mpow">⚡ Câu hỏi nâng cao</button></div>
     ${groups.map(gr => `<div class="sec-title">${gr}</div><div class="tgrid">${TS.filter(t => t.grp === gr).map(t => { const pct = maPct(t.id); return `<button class="tcard" data-m="${t.id}"><div class="ic">${t.icon}</div><div class="vi">${t.name}</div><div class="en">${t.desc}</div><div class="pb"><i style="width:${pct}%"></i></div><div class="pbl">${t.facts ? factLearned(t.facts) + '/80 phép tính' : 'Mức ' + maLvl(t.id) + '/3'} ${pct >= 100 ? '🏅' : ''}</div></button>`; }).join('')}</div>`).join('')}`, home);
   $$('#mgt [data-g]').forEach(b => b.onclick = () => maHub(+b.dataset.g));
   $$('[data-m]').forEach(b => b.onclick = () => maTopic(b.dataset.m));
   if (due) $('#mrev').onclick = maReview;
   $('#mmix').onclick = () => maMix(g);
+  $('#marc').onclick = () => arcadeMenu(`🎪 Toán lớp ${g}`, kind => { const play = () => { const w = maTopicsOf(g); const items = Array.from({ length: +S.settings.n }, () => { const t = rand(w); return maItem(t.id, maLvl(t.id)); }); startRound({ title: `🎪 Toán lớp ${g}`, items, show: arcPicker(kind, (it, d, st) => qAsk(it, d, st, 'mc')), back: maHub, replay: play, power: { subj: 'ma', g } }); }; play(); }, maHub);
   if ($('#mtab')) $('#mtab').onclick = () => maTable(maHub);
   if ($('#mpow')) $('#mpow').onclick = () => powerStart('ma', g, maHub);
 }
@@ -2573,6 +2606,7 @@ function maTopic(tid) {
     { k: 'mc', icon: '🎯', name: 'Luyện tập', desc: 'Đọc đề, chọn đáp án đúng', c: '#3DA5FF' },
     { k: 'kp', icon: '⌨️', name: 'Tự tính', desc: 'Tự bấm đáp số trên bàn phím', c: '#8C7BFF' },
   ];
+  games.push({ k: 'arc', icon: '🎪', name: 'Trò chơi vui', desc: 'Câu cá, bắn bóng bay, đập chuột chũi, đua xe', c: '#FF6FA8' });
   if (t.facts) games.push({ k: 'tab', icon: '📋', name: 'Xem bảng ' + (t.facts === 'x' ? 'nhân' : 'chia'), desc: 'Đọc to từng bảng để thuộc', c: '#2FBF71' });
   view(`Toán ${t.g} · ${t.name}`, `
     <div class="thead"><div class="ic">${t.icon}</div><div><div class="vi">${t.name}</div><div class="muted">${t.desc} · ${t.facts ? factLearned(t.facts) + '/80 phép tính đã thuộc' : 'đang ở mức ' + maLvl(tid) + '/3'}</div></div></div>
@@ -2580,6 +2614,7 @@ function maTopic(tid) {
     <p class="muted" style="font-size:15px">💡 Mỗi câu đều có lời giải thích. Làm đúng nhiều, bài sẽ khó dần lên (mức 1 → 3).</p>`, maHub);
   $$('[data-k]').forEach(b => b.onclick = () => {
     const k = b.dataset.k; if (k === 'tab') return maTable(back, t.facts);
+    if (k === 'arc') { const go = kind => { const play = () => startRound({ title: `${t.icon} ${t.name}`, items: maRoundItems(tid, +S.settings.n), show: arcPicker(kind, (it, d, st) => qAsk(it, d, st, 'mc')), back, replay: play, power: { subj: 'ma', g: t.g } }); play(); }; return arcadeMenu(`🎪 ${t.name}`, go, back); }
     const play = () => startRound({ title: `${t.icon} ${t.name}`, items: maRoundItems(tid, +S.settings.n), show: (it, done, st) => qAsk(it, done, st, k), back, replay: play, power: { subj: 'ma', g: t.g } });
     play();
   });
@@ -3288,12 +3323,13 @@ function viHub(g) {
     ${gradeTabs(g, 'vgt')}
     ${!HAS_VI() ? `<div class="note">🔇 Máy chưa có giọng đọc tiếng Việt nên không nghe được câu hỏi. Con vẫn học được bình thường. <button class="soft small" data-setup>📲 Xem cách cài</button></div>` : ''}
     ${due ? `<button class="cta" id="vrev">⭐ Ôn tập Tiếng Việt<small>${due} câu đến hạn ôn</small></button>` : ''}
-    <div class="row2"><button class="primary" id="vmix" style="background:#2FBF71;box-shadow:0 6px 0 #1E9455">🎯 Thử thách lớp ${g}</button><button class="soft" id="vpow">⚡ Câu hỏi nâng cao</button></div>
+    <div class="row2"><button class="primary" id="vmix" style="background:#2FBF71;box-shadow:0 6px 0 #1E9455">🎯 Thử thách lớp ${g}</button><button class="primary" id="varc" style="background:#FF6FA8;box-shadow:0 6px 0 #D94F86">🎪 Trò chơi vui</button><button class="soft" id="vpow">⚡ Câu hỏi nâng cao</button></div>
     ${groups.map(gr => `<div class="sec-title">${gr}</div><div class="tgrid">${TS.filter(t => t.grp === gr).map(t => { const pct = viPct(t); return `<button class="tcard" data-v="${t.id}"><div class="ic">${t.icon}</div><div class="vi">${esc(t.name)}</div><div class="en">${esc(t.desc)}</div><div class="pb"><i style="width:${pct}%"></i></div><div class="pbl">${viLearned(t)}/${t.items.length} câu ${pct >= 100 ? '🏅' : ''}</div></button>`; }).join('')}</div>`).join('')}`, home);
   $$('#vgt [data-g]').forEach(b => b.onclick = () => viHub(+b.dataset.g));
   $$('[data-v]').forEach(b => b.onclick = () => viTopic(b.dataset.v));
   if (due) $('#vrev').onclick = () => viReview(g);
   $('#vmix').onclick = () => viMix(g);
+  $('#varc').onclick = () => arcadeMenu(`🎪 Tiếng Việt lớp ${g}`, kind => { const play = () => { const pool = viTopicsOf(g).filter(t => t.type !== 'read' && t.type !== 'sent').flatMap(t => t.items); startRound({ title: `🎪 Tiếng Việt lớp ${g}`, items: viPick(shuffle(pool), +S.settings.n).map(i => Object.assign({}, i)), show: arcPicker(kind, (it, d, st) => qVi(it, d, st, 'mc')), back: viHub, replay: play, power: { subj: 'vi', g } }); }; play(); }, viHub);
   $('#vpow').onclick = () => powerStart('vi', g, viHub);
 }
 function viPick(items, n) {
@@ -3304,6 +3340,7 @@ function viTopic(tid) {
   SUBJ = 'vi';
   const t = VI[tid], back = () => viTopic(tid);
   const games = [{ k: 'mc', icon: '🎯', name: t.type === 'sent' ? 'Xếp câu' : t.type === 'read' ? 'Đọc và trả lời' : 'Luyện tập', desc: t.desc, c: '#2FBF71' }];
+  if (t.type !== 'read' && t.type !== 'sent') games.push({ k: 'arc', icon: '🎪', name: 'Trò chơi vui', desc: 'Câu cá, bắn bóng bay, đập chuột chũi, đua xe', c: '#FF6FA8' });
   if (t.type === 'fill' && t.grp === 'Chính tả' && HAS_VI()) games.push({ k: 'listen', icon: '👂', name: 'Nghe và chọn chữ đúng', desc: 'Nghe đọc rồi chọn cách viết đúng chính tả', c: '#3DA5FF' });
   const sample = t.items.slice(0, 8).map(i => i.k === 'fill' ? fillWith(i.text, i.ch[0]) : i.k === 'cls' ? i.w : i.k === 'syn' ? `${i.a} – ${i.b}` : i.k === 'sent' ? i.text : null).filter(Boolean);
   view(`Tiếng Việt ${t.g} · ${esc(t.name)}`, `
@@ -3313,6 +3350,7 @@ function viTopic(tid) {
   $$('[data-say]').forEach(b => b.onclick = () => sayVi(b.dataset.say));
   $$('[data-k]').forEach(b => b.onclick = () => {
     const mode = b.dataset.k;
+    if (mode === 'arc') { const go = kind => { const play = () => startRound({ title: `${t.icon} ${t.name}`, items: viPick(t.items, +S.settings.n).map(i => Object.assign({}, i)), show: arcPicker(kind, (it, d, st) => qVi(it, d, st, 'mc')), back, replay: play, power: { subj: 'vi', g: t.g } }); play(); }; return arcadeMenu(`🎪 ${t.name}`, go, back); }
     const play = () => {
       let items = t.type === 'read' ? (() => { const ps = [...new Set(t.items.map(i => i.pas))]; const p = rand(ps); return t.items.filter(i => i.pas === p); })() : viPick(t.items, t.type === 'sent' ? Math.min(+S.settings.n, 6) : +S.settings.n);
       startRound({ title: `${t.icon} ${t.name}`, items: items.map(i => Object.assign({}, i)), show: (it, done, st) => qVi(it, done, st, mode), back, replay: play, power: { subj: 'vi', g: t.g } });
@@ -3349,6 +3387,7 @@ const GAMES = [
   { k: 'spell', icon: '🔤', name: 'Ghép chữ', desc: 'Xếp chữ cái thành từ', c: '#8C7BFF' },
   { k: 'sent', icon: '🧩', name: 'Xếp câu', desc: 'Sắp xếp từ thành câu đúng', c: '#FFB020' },
   { k: 'speak', icon: '🎤', name: 'Nói theo', desc: 'Nghe mẫu rồi nói lại, máy chấm', c: '#0FA3B1' },
+  { k: 'arc', icon: '🎪', name: 'Trò chơi vui', desc: 'Câu cá, bắn bóng bay, đập chuột chũi, đua xe', c: '#FF6FA8' },
   { k: 'mix', icon: '🎯', name: 'Thử thách tổng hợp', desc: 'Trộn các trò để kiểm tra', c: '#2B2A4C' },
 ];
 const canSpell = w => /^[A-Za-z' -]+$/.test(w.en) && w.en.replace(/[^A-Za-z]/g, '').length <= 12;
@@ -3357,7 +3396,7 @@ function topicView(id, back) {
   const t = TOPICS[id]; if (!t) return enHub();
   SUBJ = 'en';
   const backHere = () => topicView(id, back);
-  const ok = { learn: t.words.length > 0, listen: t.words.length >= 2, pic: t.words.length >= 2, memory: t.words.filter(w => w.pic).length >= 3, spell: t.words.some(canSpell), sent: t.sents.length > 0, speak: t.words.length > 0 && !!(window.SpeechRecognition || window.webkitSpeechRecognition), mix: t.words.length >= 2 };
+  const ok = { arc: t.words.length >= 2, learn: t.words.length > 0, listen: t.words.length >= 2, pic: t.words.length >= 2, memory: t.words.filter(w => w.pic).length >= 3, spell: t.words.some(canSpell), sent: t.sents.length > 0, speak: t.words.length > 0 && !!(window.SpeechRecognition || window.webkitSpeechRecognition), mix: t.words.length >= 2 };
   view(t.unit ? 'Lớp ' + t.grade + ' · Unit ' + t.unit : esc(t.vi), `
     <div class="thead"><div class="ic">${t.icon}</div><div><div class="vi">${esc(t.vi)}</div><div class="muted">${t.unit ? 'Unit ' + t.unit + ': ' : ''}${esc(t.en)} · ${learnedIn(t.words)}/${t.words.length} từ đã thuộc</div></div></div>
     <div class="games">${GAMES.map((g, i) => `<button class="game" style="--c:${g.c}" data-k="${g.k}" ${ok[g.k] ? '' : 'disabled'}><span class="ic">${g.icon}</span><span><b>${g.name}</b><span>${g.desc}</span></span><span class="num">${i + 1}</span></button>`).join('')}</div>
@@ -3484,6 +3523,7 @@ function launch(k, t, back) {
   if (k === 'speak') return speakGame(t, back);
   const power = t.grade === 'my' ? null : { subj: 'en', g: t.grade };
   if (k === 'sent') return startRound({ title: g.name, items: shuffle(t.sents).slice(0, Math.min(n, 6)).map(s => ({ s })), show: qSentence, back, replay, power });
+  if (k === 'arc') { const go = kind => { const play = () => startRound({ title: '🎪 ' + (t.unit ? 'Unit ' + t.unit : t.vi), items: pickRound(t.words, n).map(w => ({ w })), show: arcPicker(kind, qPic), back, replay: play, power }); play(); }; return arcadeMenu(`🎪 ${t.unit ? 'Unit ' + t.unit + ' · ' : ''}${t.vi}`, go, back); }
   const pool = k === 'spell' ? t.words.filter(canSpell) : t.words;
   const show = { listen: qListen, pic: qPic, spell: qSpell, mix: qMix }[k];
   startRound({ title: g.name, items: pickRound(pool, n).map(w => ({ w })), show, back, replay, power });
@@ -3491,6 +3531,155 @@ function launch(k, t, back) {
 function review() {
   const items = pickRound(dueWords(), +S.settings.n).map(w => ({ w }));
   startRound({ title: 'Ôn tập hôm nay', items, show: qMix, back: enHub, replay: review });
+}
+
+/* ===================== TRÒ CHƠI VẬN ĐỘNG (ARCADE) =====================
+   Bốn trò bọc quanh cùng một kho câu hỏi: câu cá, bắn bóng bay, đập chuột chũi, đua xe.
+   Mỗi trò là một hàm show(it, done, stage) cắm thẳng vào startRound, nên sao, tiến độ, ôn tập, thử thách sức mạnh giữ nguyên.
+   Câu có đáp án quá dài (câu văn) tự quay về dạng chọn đáp án thường. */
+const ARC = [
+  { k: 'fish', icon: '🎣', name: 'Câu cá', desc: 'Chạm vào chú cá mang đáp án đúng', c: '#3DA5FF' },
+  { k: 'balloon', icon: '🎈', name: 'Bắn bóng bay', desc: 'Chạm quả bóng có đáp án đúng trước khi bay mất', c: '#FF6FA8' },
+  { k: 'mole', icon: '🐹', name: 'Đập chuột chũi', desc: 'Chuột nào giơ đáp án đúng thì đập ngay', c: '#B07A4A' },
+  { k: 'race', icon: '🏎️', name: 'Đua xe', desc: 'Lái xe vào làn có đáp án đúng', c: '#2FBF71' },
+];
+const plain = h => String(h).replace(/<sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '$1/$2').replace(/<[^>]+>/g, '').replace(/&nbsp;| /g, ' ').trim();
+/* Chuẩn hóa câu hỏi của 3 môn về {q, ans, opts, expl, en} */
+function arcItem(it) {
+  if (it.w) {
+    const w = it.w, ds = distract(w, 3);
+    return { q: `<div class="arpic">${picHTML(w)}</div><div>“${esc(w.vi)}” tiếng Anh là gì?</div>`, ans: w.en, opts: shuffle([w.en, ...ds.map(x => x.en)]), en: w.en, expl: `${esc(w.en)} = ${esc(w.vi)}` };
+  }
+  if (it.k && it.tid) { const q = viQuestion(it, 'mc'); return { q: q.q, ans: q.ans, opts: q.opts, expl: q.expl, say: q.say, passage: q.passage }; }
+  return { q: it.q, ans: it.ans, opts: it.opts, expl: it.expl, say: it.say };
+}
+const arcFits = a => a && a.opts && a.opts.length >= 2 && !a.passage && a.opts.every(o => plain(o).length <= 20) && plain(a.q).length <= 160;
+function arcShow(kind, fallback) {
+  return (it, done, stage) => {
+    const a = arcItem(it);
+    if (!arcFits(a)) return fallback(it, done, stage);
+    arcPlay(kind, a, done, stage);
+  };
+}
+function arcPlay(kind, a, done, stage) {
+  const opts = a.opts.slice(0, kind === 'race' ? 3 : 4);
+  if (!opts.map(String).includes(String(a.ans))) opts[opts.length - 1] = a.ans;
+  const buddy = buddyEmoji();
+  stage.innerHTML = `<div class="arq">${a.say && HAS_VI() ? '<button class="spk slow" data-vs aria-label="Nghe">🔊</button>' : ''}<span class="arb">${buddy}</span><div class="qtext">${a.q}</div></div>
+    <div class="arf ${kind}" id="arf"></div><div class="expl" id="expl" hidden></div>`;
+  if ($('[data-vs]', stage)) $('[data-vs]', stage).onclick = () => sayVi(a.say);
+  if (a.en) setTimeout(() => say(a.en), 300);
+  const F = $('#arf', stage); window.__arcA = a;
+  let over = false, tries = 0, t0 = performance.now(), last = t0;
+  const W = () => F.clientWidth, H = () => F.clientHeight;
+  const isAns = v => String(v) === String(a.ans);
+  function finish(el) {
+    over = true; el && el.classList.add('hit'); good();
+    if (a.en) setTimeout(() => say(a.en), 250);
+    if (a.expl && tries) { const e = $('#expl', stage); e.hidden = false; e.innerHTML = '💡 ' + a.expl; }
+    done(tries === 0);
+  }
+  function miss(el) {
+    tries++; bad(); if (el) { el.classList.add('miss'); setTimeout(() => el.classList.remove('miss'), 450); }
+    if (tries >= 2) { F.querySelectorAll('.tg').forEach(t => { if (isAns(t.dataset.v)) t.classList.add('glow'); }); if (a.expl) { const e = $('#expl', stage); e.hidden = false; e.innerHTML = '💡 ' + (a.hint || a.expl); } }
+  }
+  const mk = (cls, v) => { const d = document.createElement('div'); d.className = 'tg ' + cls; d.dataset.v = v; d.innerHTML = `<span class="lb">${v}</span>`; F.appendChild(d); return d; };
+  const pick = (el, v) => { if (over) return; sfx.tap(); if (isAns(v)) finish(el); else miss(el); };
+  /* ---- từng trò ---- */
+  let step;
+  if (kind === 'fish') {
+    const C = ['#FF7A59', '#3DA5FF', '#2FBF71', '#8C7BFF'];
+    const fs = opts.map((v, i) => { const el = mk('fish', v); el.style.setProperty('--fc', C[i % 4]); const dir = i % 2 ? -1 : 1; if (dir < 0) el.classList.add('left'); return { el, v, dir, x: Math.random() * 0.8, sp: 0.07 + Math.random() * 0.05, row: i }; });
+    shuffle(fs.map((f, i) => i)).forEach((r, i) => fs[i].row = r);
+    fs.forEach(f => f.el.onclick = () => pick(f.el, f.v));
+    step = dt => fs.forEach(f => {
+      f.x += f.dir * f.sp * dt; if (f.x > 1.05) f.x = -0.25; if (f.x < -0.25) f.x = 1.05;
+      const y = (f.row + 0.5) / fs.length, wob = Math.sin((performance.now() / 600) + f.row) * 6;
+      f.el.style.transform = `translate(${f.x * W()}px, ${y * H() - 34 + wob}px)`;
+    });
+  } else if (kind === 'balloon') {
+    const C = ['#FF5C7A', '#FFB020', '#3DA5FF', '#2FBF71'];
+    const cols = shuffle(opts.map((_, i) => i));
+    const bs = opts.map((v, i) => { const el = mk('balloon', v); el.style.setProperty('--bc', C[i % 4]); return { el, v, col: cols[i], y: 0.45 + i * 0.14, sp: 0.06 + Math.random() * 0.03 }; });
+    bs.forEach(b => b.el.onclick = () => { if (over) return; if (!isAns(b.v)) { b.el.classList.add('pop'); setTimeout(() => { b.y = 1.15; b.el.classList.remove('pop'); }, 350); } pick(b.el, b.v); });
+    step = dt => bs.forEach(b => {
+      b.y -= b.sp * dt; if (b.y < -0.3) b.y = 1.1;
+      const x = (b.col + 0.5) / bs.length, sway = Math.sin(performance.now() / 700 + b.col) * 8;
+      b.el.style.transform = `translate(${x * W() - 42 + sway}px, ${b.y * H()}px)`;
+    });
+  } else if (kind === 'mole') {
+    F.innerHTML = Array.from({ length: 6 }, (_, i) => `<div class="hole" data-h="${i}"><div class="tg mole" data-v=""><span class="lb"></span></div></div>`).join('');
+    const holes = $$('.hole', F).map(h => ({ h, m: $('.mole', h), until: 0 }));
+    holes.forEach(o => o.m.onclick = () => { if (!o.m.classList.contains('up')) return; pick(o.m, o.m.dataset.v); if (!over) { o.m.classList.remove('up'); o.until = 0; } });
+    let nextPop = 0, shownAns = 0;
+    step = () => {
+      const now = performance.now();
+      holes.forEach(o => { if (o.until && now > o.until) { o.m.classList.remove('up', 'glow'); o.until = 0; } });
+      if (now > nextPop) {
+        const free = shuffle(holes.filter(o => !o.until)); const k = Math.min(free.length, 2 + (Math.random() < .4 ? 1 : 0));
+        const vals = shuffle(opts.slice()); if (shownAns++ % 2 === 0 && !vals.slice(0, k).some(isAns)) vals[0] = a.ans;
+        free.slice(0, k).forEach((o, i) => { o.m.dataset.v = vals[i]; $('.lb', o.m).innerHTML = vals[i]; o.m.classList.add('up'); if (tries >= 2 && isAns(vals[i])) o.m.classList.add('glow'); o.until = now + 1900 + Math.random() * 700; });
+        nextPop = now + 1500;
+      }
+    };
+  } else { /* race */
+    const lanes = 3;
+    F.innerHTML = `<div class="road"><i></i><i></i></div><div class="car" id="car">🏎️</div>`;
+    const car = $('#car', F); let lane = 1, gy = -0.15, gate = null;
+    const place = () => { car.style.left = `calc(${(lane + 0.5) / lanes * 100}% - 32px)`; };
+    const newGate = () => {
+      if (gate) gate.forEach(g => g.el.remove());
+      const vals = shuffle(opts.slice()); gy = -0.15;
+      gate = vals.map((v, i) => { const el = mk('gate', v); el.style.left = `calc(${(i + 0.5) / lanes * 100}% - 15%)`; el.onclick = () => { if (!over) { lane = i; place(); sfx.tap(); } }; return { el, v, i }; });
+    };
+    F.onclick = e => { if (over || e.target.closest('.gate')) return; const r = F.getBoundingClientRect(); lane = Math.max(0, Math.min(lanes - 1, Math.floor((e.clientX - r.left) / r.width * lanes))); place(); };
+    place(); newGate();
+    step = dt => {
+      gy += (0.13 - Math.min(tries, 2) * 0.02) * dt;
+      gate.forEach(g => g.el.style.top = `${gy * 100}%`);
+      if (gy > 0.68) {
+        const g = gate[lane]; if (isAns(g.v)) { finish(g.el); }
+        else { miss(g.el); setTimeout(() => { if (!over) newGate(); }, 500); gy = -9; }
+      }
+    };
+    /* phím trái/phải cho máy tính */
+    const key = e => { if (over || !stage.isConnected) return document.removeEventListener('keydown', key); if (e.key === 'ArrowLeft') { lane = Math.max(0, lane - 1); place(); } if (e.key === 'ArrowRight') { lane = Math.min(lanes - 1, lane + 1); place(); } };
+    document.addEventListener('keydown', key);
+  }
+  function loop(now) {
+    if (over || !stage.isConnected || !F.isConnected) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!document.hidden) step(dt);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+/* Màn chọn trò cho một môn/chủ đề */
+function arcadeMenu(title, startKind, back) {
+  view(title, `<p class="muted" style="font-size:16px;text-align:center">Chọn trò chơi. Câu hỏi vẫn là bài của con, chỉ là cách trả lời vui hơn!</p>
+    <div class="games">${ARC.map((g, i) => `<button class="game" style="--c:${g.c}" data-a="${g.k}"><span class="ic">${g.icon}</span><span><b>${g.name}</b><span>${g.desc}</span></span><span class="num">${i + 1}</span></button>`).join('')}
+    <button class="game" style="--c:#2B2A4C" data-a="rand"><span class="ic">🎲</span><span><b>Ngẫu nhiên</b><span>Mỗi câu một trò khác nhau</span></span><span class="num">5</span></button></div>`, back);
+  $$('[data-a]').forEach(b => b.onclick = () => startKind(b.dataset.a));
+}
+/* show cho chế độ ngẫu nhiên hoặc một trò cố định */
+const arcPicker = (kind, fallback) => kind === 'rand' ? (it, done, st) => arcShow(rand(ARC).k, fallback)(it, done, st) : arcShow(kind, fallback);
+
+/* ---------- Bạn đồng hành ---------- */
+const BUDDIES = ['🦉', '🐻', '🐰', '🦊', '🐼', '🐱', '🐯', '🦄', '🐶', '🐲', '🐵', '🐧'];
+const buddyEmoji = () => S.buddy || '🦉';
+function pickBuddy(after) {
+  const o = document.createElement('div'); o.className = 'overlay';
+  o.innerHTML = `<div class="box"><h2>Chọn bạn đồng hành</h2><p>Bạn ấy sẽ cùng con chơi và học mỗi ngày.</p>
+    <div class="buddies">${BUDDIES.map(b => `<button data-bd="${b}" class="${b === buddyEmoji() ? 'on' : ''}">${b}</button>`).join('')}</div></div>`;
+  document.body.appendChild(o);
+  o.querySelectorAll('[data-bd]').forEach(b => b.onclick = () => { S.buddy = b.dataset.bd; save(); sfx.ok(); o.remove(); (after || home)(); });
+}
+/* ---------- Toàn màn hình ---------- */
+const canFull = () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && !window.IS_APK && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+function toggleFull() {
+  const d = document, el = d.documentElement;
+  if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+  else { const p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p.catch) p.catch(() => toast("Máy này chưa hỗ trợ toàn màn hình", "no")); }
 }
 
 /* ---------- round runner ---------- */
@@ -3928,7 +4117,7 @@ function parentView() {
   $('#sSound').onchange = e => set('sound', e.target.checked);
   $$('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
   $('#saveCustom').onclick = () => { S.custom = $('#custom').value; save(); rebuildCustom(); toast(`Đã lưu ${TOPICS.my.words.length} từ, ${TOPICS.my.sents.length} câu`, 'ok'); };
-  $('#exp').onclick = () => { S.lastBackup = Date.now(); save(); const fn = `sao-luu-be-vui-hoc-${today()}.json`; if (window.apkSaveFile) { window.apkSaveFile(fn, JSON.stringify(S)).then(() => toast('Đã tạo file sao lưu. Chọn nơi lưu: Drive, Zalo, Gmail…', 'ok'), () => toast('Chưa lưu được file sao lưu', 'no')); setTimeout(parentView, 300); return; } setTimeout(parentView, 300); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `sao-luu-be-vui-hoc-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); };
+  $('#exp').onclick = () => { S.lastBackup = Date.now(); save(); const fn = `sao-luu-cu-hoc-gioi-${today()}.json`; if (window.apkSaveFile) { window.apkSaveFile(fn, JSON.stringify(S)).then(() => toast('Đã tạo file sao lưu. Chọn nơi lưu: Drive, Zalo, Gmail…', 'ok'), () => toast('Chưa lưu được file sao lưu', 'no')); setTimeout(parentView, 300); return; } setTimeout(parentView, 300); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `sao-luu-cu-hoc-gioi-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); };
   $('#imp').onclick = () => $('#impF').click();
   $('#impF').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || typeof o !== 'object' || !o.p) throw 0; o.parentPw = S.parentPw; delete o._ps; localStorage.setItem(KEY, JSON.stringify(o)); S = load(); rebuildCustom(); toast('Đã nhập dữ liệu', 'ok'); parentView(); } catch (x) { toast('File không hợp lệ', 'no'); } }; r.readAsText(f); };
   $('#reset').onclick = () => { if (confirm('Xóa toàn bộ tiến độ học, sao và nhãn dán của con? (Cài đặt và danh sách từ bố mẹ thêm vẫn được giữ)')) { const keep = { settings: S.settings, custom: S.custom, name: S.name, parentPw: S.parentPw }; S = Object.assign(fresh(), keep); save(); parentView(); } };
@@ -3996,7 +4185,7 @@ function askGrade() {
   o.innerHTML = `<div class="box"><div class="emo">🎒</div><h2>Con đang học lớp mấy?</h2><p>Bố mẹ có thể đổi lại trong Góc phụ huynh.</p>
     <div class="gtabs">${[1, 2, 3, 4, 5].map(g => `<button data-gg="${g}">Lớp ${g}</button>`).join('')}</div></div>`;
   document.body.appendChild(o);
-  o.querySelectorAll('[data-gg]').forEach(b => b.onclick = () => { S.settings.grade = +b.dataset.gg; S.gradeSet = 1; save(); o.remove(); maG = 0; viG = 0; home(); });
+  o.querySelectorAll('[data-gg]').forEach(b => b.onclick = () => { S.settings.grade = +b.dataset.gg; S.gradeSet = 1; save(); o.remove(); maG = 0; viG = 0; home(); if (!S.buddy) pickBuddy(home); });
 }
 /* ---------- Cài đặt, giọng đọc, chuyển máy (hướng dẫn cho phụ huynh) ---------- */
 const WEB_URL = 'https://future-edu-vn.github.io/bevuihoc/';
@@ -4022,13 +4211,13 @@ function setupGuide(back) {
     ios: `<ol><li>Mở trang <b>${WEB_URL}</b> bằng <b>Safari</b> (không dùng Zalo hay Facebook để mở).</li>
       <li>Bấm nút <b>Chia sẻ</b> <span class="kbd">⬆️</span> ở thanh dưới (iPad: góc trên bên phải).</li>
       <li>Chọn <b>Thêm vào Màn hình chính</b> → <b>Thêm</b>.</li>
-      <li>Từ nay mở bằng biểu tượng <b>Bé Vui Học</b> trên màn hình. App chạy được cả khi mất mạng.</li></ol>`,
-    android: `<p><b>Cách 1 – Cài APK (khuyên dùng):</b></p><ol><li>Bấm <a href="${APK_URL}" target="_blank" rel="noopener">trang tải APK</a>, chọn tệp <b>BeVuiHoc-….apk</b>.</li>
+      <li>Từ nay mở bằng biểu tượng <b>Cú Học Giỏi</b> trên màn hình. App chạy được cả khi mất mạng.</li></ol>`,
+    android: `<p><b>Cách 1 – Cài APK (khuyên dùng):</b></p><ol><li>Bấm <a href="${APK_URL}" target="_blank" rel="noopener">trang tải APK</a>, chọn tệp <b>CuHocGioi-….apk</b>.</li>
       <li>Mở tệp vừa tải. Nếu máy hỏi, bấm <b>Cài đặt</b> → cho phép <b>cài ứng dụng không rõ nguồn gốc</b> từ trình duyệt hoặc trình quản lý tệp.</li>
-      <li>Cài xong, mở <b>Bé Vui Học</b> từ màn hình chính.</li></ol>
+      <li>Cài xong, mở <b>Cú Học Giỏi</b> từ màn hình chính.</li></ol>
       <p><b>Cách 2 – Dùng web:</b> mở <b>${WEB_URL}</b> bằng <b>Chrome</b> → bấm <span class="kbd">⋮</span> → <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>).</p>`,
     pc: `<ol><li>Mở <b>${WEB_URL}</b> bằng <b>Chrome</b> hoặc <b>Edge</b>.</li>
-      <li>Bấm biểu tượng <b>Cài đặt ứng dụng</b> <span class="kbd">⊕</span> ở cuối thanh địa chỉ (hoặc menu ⋮ → <b>Cài đặt Bé Vui Học</b>).</li>
+      <li>Bấm biểu tượng <b>Cài đặt ứng dụng</b> <span class="kbd">⊕</span> ở cuối thanh địa chỉ (hoặc menu ⋮ → <b>Cài đặt Cú Học Giỏi</b>).</li>
       <li>App có biểu tượng riêng trên máy, chạy được khi mất mạng.</li></ol>`
   };
   INSTALL.mac = INSTALL.pc; INSTALL.apk = `<p>Con đang dùng bản <b>ứng dụng Android</b>. Khi có bản mới, tải lại tệp APK ở <a href="${APK_URL}" target="_blank" rel="noopener">trang tải</a> và cài đè lên: tiến độ của con được giữ nguyên.</p>`;
@@ -4036,17 +4225,17 @@ function setupGuide(back) {
     ios: `<ol><li>Mở <b>Cài đặt</b> → <b>Trợ năng</b> → <b>Nội dung được đọc</b> → <b>Giọng nói</b>.</li>
       <li><b>Tiếng Việt</b> → tải giọng <b>Linh</b> (bấm biểu tượng tải ☁️).</li>
       <li><b>Tiếng Anh</b> → chọn <b>English (US)</b> → tải một giọng, ví dụ <b>Samantha</b>.</li>
-      <li>Đóng hẳn Bé Vui Học rồi mở lại, bấm nút <b>Thử giọng</b> bên dưới.</li>
+      <li>Đóng hẳn Cú Học Giỏi rồi mở lại, bấm nút <b>Thử giọng</b> bên dưới.</li>
       <li>Nếu vẫn không có tiếng: tắt chế độ <b>Im lặng</b> (gạt nút bên hông máy) và tăng âm lượng.</li></ol>`,
     android: `<ol><li>Cài <a href="${TTS_PLAY}" target="_blank" rel="noopener"><b>Dịch vụ lời nói của Google</b> (Speech Services by Google)</a> từ CH Play, hoặc cập nhật nếu máy đã có.</li>
       <li>Mở <b>Cài đặt</b> → <b>Quản lý chung</b> (hoặc <b>Hệ thống</b>) → <b>Ngôn ngữ và bàn phím</b> → <b>Chuyển văn bản thành giọng nói</b>.</li>
       <li>Chọn <b>Công cụ ưu tiên</b> là <b>Dịch vụ lời nói của Google</b>.</li>
       <li>Bấm ⚙️ cạnh công cụ → <b>Cài đặt dữ liệu giọng nói</b> → tải <b>Tiếng Việt</b> và <b>English (United States)</b>.</li>
       <li>Máy Samsung: có thể dùng luôn <b>Samsung TTS</b>, nhớ tải gói tiếng Việt.</li>
-      <li>Đóng hẳn Bé Vui Học rồi mở lại, bấm <b>Thử giọng</b> bên dưới.</li></ol>`,
+      <li>Đóng hẳn Cú Học Giỏi rồi mở lại, bấm <b>Thử giọng</b> bên dưới.</li></ol>`,
     pc: `<ol><li>Mở <b>Cài đặt</b> (Windows + I) → <b>Thời gian và ngôn ngữ</b> → <b>Giọng nói</b>.</li>
       <li>Ở mục <b>Quản lý giọng nói</b>, bấm <b>Thêm giọng nói</b> → chọn <b>Tiếng Việt</b> (giọng An) và <b>English (United States)</b>.</li>
-      <li>Khởi động lại trình duyệt, mở lại Bé Vui Học và bấm <b>Thử giọng</b>.</li>
+      <li>Khởi động lại trình duyệt, mở lại Cú Học Giỏi và bấm <b>Thử giọng</b>.</li>
       <li>Trình duyệt <b>Edge</b> có sẵn nhiều giọng đọc tự nhiên hơn Chrome.</li></ol>`,
     mac: `<ol><li>Mở <b>Cài đặt hệ thống</b> → <b>Trợ năng</b> → <b>Nội dung được đọc</b> → <b>Giọng hệ thống</b> → <b>Quản lý giọng nói</b>.</li>
       <li>Tải giọng <b>Linh</b> (Tiếng Việt) và một giọng <b>English (US)</b>.</li>
@@ -4054,7 +4243,7 @@ function setupGuide(back) {
   };
   VOICE.apk = VOICE.android;
   const body = key => `
-    <div class="panel"><h3>📥 Cài ứng dụng lên ${{ ios: 'iPhone / iPad', android: 'Android', apk: 'Android', pc: 'máy tính', mac: 'máy Mac' }[key]}</h3>${inst && key === k && k !== 'apk' ? '<div class="note">✅ Máy này đang mở Bé Vui Học dạng ứng dụng rồi.</div>' : ''}${INSTALL[key]}</div>
+    <div class="panel"><h3>📥 Cài ứng dụng lên ${{ ios: 'iPhone / iPad', android: 'Android', apk: 'Android', pc: 'máy tính', mac: 'máy Mac' }[key]}</h3>${inst && key === k && k !== 'apk' ? '<div class="note">✅ Máy này đang mở Cú Học Giỏi dạng ứng dụng rồi.</div>' : ''}${INSTALL[key]}</div>
     <div class="panel"><h3>🔊 Cài giọng đọc (Text-to-speech)</h3>
       <p class="muted" style="font-size:15px">App đọc câu hỏi bằng bộ đọc có sẵn của máy. Thiếu giọng nào thì phần đó không có tiếng (con vẫn học được).</p>${VOICE[key]}</div>`;
   view('Cài đặt & giọng đọc', `
@@ -4066,10 +4255,10 @@ function setupGuide(back) {
     <div class="gtabs" id="sktab">${tab('ios', '🍎 iPhone/iPad')}${tab('android', '🤖 Android')}${tab('pc', '💻 Máy tính')}</div>
     <div id="skbody">${body(k === 'mac' ? 'mac' : k)}</div>
     <div class="panel"><h3>🔁 Dùng trên nhiều máy, chuyển sang máy mới</h3>
-      <p style="font-size:15px">Để bảo vệ quyền riêng tư, Bé Vui Học <b>không có tài khoản</b> và không gửi dữ liệu lên mạng. Tiến độ nằm trên từng máy. Muốn chuyển sang máy khác:</p>
+      <p style="font-size:15px">Để bảo vệ quyền riêng tư, Cú Học Giỏi <b>không có tài khoản</b> và không gửi dữ liệu lên mạng. Tiến độ nằm trên từng máy. Muốn chuyển sang máy khác:</p>
       <ol><li>Trên máy cũ: <b>Góc phụ huynh</b> → <b>Sao lưu / chuyển máy</b> → <b>Tải file sao lưu</b>.</li>
-      <li>Gửi tệp <b>sao-luu-be-vui-hoc-….json</b> sang máy mới (Zalo “Truyền file”, Gmail, Google Drive, AirDrop…).</li>
-      <li>Trên máy mới: cài Bé Vui Học → <b>Góc phụ huynh</b> → <b>Nhập file sao lưu</b> → chọn tệp vừa nhận.</li></ol>
+      <li>Gửi tệp <b>sao-luu-cu-hoc-gioi-….json</b> sang máy mới (Zalo “Truyền file”, Gmail, Google Drive, AirDrop…).</li>
+      <li>Trên máy mới: cài Cú Học Giỏi → <b>Góc phụ huynh</b> → <b>Nhập file sao lưu</b> → chọn tệp vừa nhận.</li></ol>
       <p class="muted" style="font-size:14px">Lưu ý: nhập file sẽ <b>thay thế</b> tiến độ đang có trên máy mới. Hai máy dùng song song sẽ có tiến độ riêng.</p>
       <p style="font-size:15px">Gửi đường dẫn cho phụ huynh khác hoặc mở trên máy khác:</p>
       <div class="row2"><button class="soft" id="shareW">🌐 Chia sẻ trang web</button><button class="soft" id="shareA">🤖 Chia sẻ link tải APK</button></div></div>
@@ -4084,21 +4273,21 @@ function setupGuide(back) {
   $('#tEn').onclick = () => { say('Hello! Let\'s learn English together.'); if (!voiceOk().en) toast('Máy chưa có giọng tiếng Anh', 'no'); };
   $('#tVi').onclick = () => { sayVi('Chào con! Mình cùng học Toán và Tiếng Việt nhé.'); if (!voiceOk().vi) toast('Máy chưa có giọng tiếng Việt', 'no'); };
   const share = (url, title) => {
-    if (navigator.share) navigator.share({ title, text: 'Bé Vui Học: luyện Toán, Tiếng Việt, Tiếng Anh lớp 1–5, miễn phí', url }).catch(() => { });
+    if (navigator.share) navigator.share({ title, text: 'Cú Học Giỏi: luyện Toán, Tiếng Việt, Tiếng Anh lớp 1–5, miễn phí', url }).catch(() => { });
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Đã chép đường dẫn', 'ok'), () => prompt('Chép đường dẫn:', url));
     else prompt('Chép đường dẫn:', url);
   };
-  $('#shareW').onclick = () => share(WEB_URL, 'Bé Vui Học');
-  $('#shareA').onclick = () => share(APK_URL, 'Bé Vui Học cho Android');
+  $('#shareW').onclick = () => share(WEB_URL, 'Cú Học Giỏi');
+  $('#shareA').onclick = () => share(APK_URL, 'Cú Học Giỏi cho Android');
 }
 /* ---------- Giới thiệu, điều khoản (bản cộng đồng) ---------- */
 const CONTACT = 'sondn3105@gmail.com';
 function aboutApp() {
   SUBJ = null;
   view('Giới thiệu', `<div class="panel guide">
-    <h2>🌟 Bé Vui Học</h2>
+    <h2>🌟 Cú Học Giỏi</h2>
     <p>Ứng dụng luyện tập <b>Toán, Tiếng Việt, Tiếng Anh lớp 1–5</b> cho học sinh tiểu học. Miễn phí, không quảng cáo, không cần tài khoản.</p>
-    <p>Người phát triển: <b>Đặng Ngọc Sơn</b> (phụ huynh).<br>Báo lỗi, góp ý: <a href="mailto:${CONTACT}?subject=${encodeURIComponent('Góp ý Bé Vui Học')}">${CONTACT}</a></p>
+    <p>Người phát triển: <b>Đặng Ngọc Sơn</b> (phụ huynh).<br>Báo lỗi, góp ý: <a href="mailto:${CONTACT}?subject=${encodeURIComponent('Góp ý Cú Học Giỏi')}">${CONTACT}</a></p>
     <h2>🔒 Quyền riêng tư</h2>
     <ul><li>Ứng dụng <b>không thu thập, không gửi đi</b> bất kỳ dữ liệu nào: không tài khoản, không công cụ thống kê, không quảng cáo.</li>
     <li>Tên của con, sao, nhãn dán và tiến độ học <b>chỉ lưu trên thiết bị này</b>. Bố mẹ có thể sao lưu ra file hoặc xóa trong Góc phụ huynh.</li>

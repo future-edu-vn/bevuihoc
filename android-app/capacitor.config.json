@@ -1,6 +1,6 @@
 {
   "appId": "vn.futureedu.bevuihoc",
-  "appName": "Bé Vui Học",
+  "appName": "Cú Học Giỏi",
   "webDir": "www",
   "android": { "allowMixedContent": false, "backgroundColor": "#FFF7E8" }
 }

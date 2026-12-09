@@ -1,8 +1,8 @@
-# Hồ sơ đăng Bé Vui Học lên CH Play
+# Hồ sơ đăng Cú Học Giỏi lên CH Play
 
-Soạn ngày 09/12/2026 · Tài khoản phát hành: cá nhân Đặng Ngọc Sơn · Mã ứng dụng: `vn.futureedu.bevuihoc`
+Soạn ngày 09/12/2026, cập nhật tên mới “Cú Học Giỏi” (trước đây “Bé Vui Học”) · Tài khoản phát hành: cá nhân Đặng Ngọc Sơn · Mã ứng dụng: `vn.futureedu.bevuihoc`
 
-Tệp tải lên: `BeVuiHoc-1.0.x.aab` ở mục [Releases](https://github.com/future-edu-vn/bevuihoc/releases/latest) (không dùng tệp .apk).
+Tệp tải lên: `CuHocGioi-1.0.x.aab` ở mục [Releases](https://github.com/future-edu-vn/bevuihoc/releases/latest) (không dùng tệp .apk).
 
 ---
 
@@ -10,7 +10,7 @@ Tệp tải lên: `BeVuiHoc-1.0.x.aab` ở mục [Releases](https://github.com/f
 
 | Mục trên Play Console | Nội dung điền | Giới hạn |
 |---|---|---|
-| Tên ứng dụng | `Bé Vui Học – Ôn bài lớp 1–5` | 27/30 ký tự |
+| Tên ứng dụng | `Cú Học Giỏi – Ôn bài lớp 1–5` | 28/30 ký tự |
 | Mô tả ngắn | `Luyện Toán, Tiếng Việt, Tiếng Anh lớp 1–5. Miễn phí, không quảng cáo.` | 69/80 ký tự |
 | Biểu tượng | `bieu-tuong-512.png` (512×512) | |
 | Ảnh bìa | `anh-bia-1024x500.png` (1024×500) | |
@@ -25,7 +25,7 @@ Tệp tải lên: `BeVuiHoc-1.0.x.aab` ở mục [Releases](https://github.com/f
 ### Mô tả đầy đủ (dán nguyên văn)
 
 ```
-Bé Vui Học giúp các con tiểu học ôn luyện Toán, Tiếng Việt và Tiếng Anh từ lớp 1 đến lớp 5 qua những trò chơi ngắn, vui và dễ hiểu. Mỗi ngày chỉ cần khoảng 15 phút cho mỗi môn.
+Cú Học Giỏi giúp các con tiểu học ôn luyện Toán, Tiếng Việt và Tiếng Anh từ lớp 1 đến lớp 5 qua những trò chơi ngắn, vui và dễ hiểu. Mỗi ngày chỉ cần khoảng 15 phút cho mỗi môn.
 
 📚 NỘI DUNG THEO CHƯƠNG TRÌNH TIỂU HỌC
 • Toán: 50 chủ đề từ đếm số, cộng trừ, bảng nhân chia, xem đồng hồ, đo lường, chu vi diện tích đến phân số, số thập phân, tỉ số phần trăm, chuyển động đều. Câu hỏi được tạo tự động nên không bao giờ hết bài, khó dần theo 3 mức.
@@ -38,6 +38,8 @@ Bé Vui Học giúp các con tiểu học ôn luyện Toán, Tiếng Việt và 
 • Bàn phím số để con tự tính, rèn tính nhẩm.
 
 🎮 VỪA HỌC VỪA CHƠI
+• 4 trò chơi vận động: câu cá, bắn bóng bay, đập chuột chũi, đua xe. Câu hỏi vẫn là bài đang học, chỉ là cách trả lời vui hơn.
+• Chọn bạn đồng hành: cú, gấu, thỏ, cáo, gấu trúc… cùng con học mỗi ngày.
 • Làm đúng được sao, gom sao đổi nhãn dán trong 15 album sưu tập.
 • Lên cấp, giữ chuỗi ngày học liên tiếp.
 • Làm đúng nhiều, con được mời thử “Gia tăng sức mạnh” với câu hỏi nâng cao để mở rương báu vật.
@@ -137,7 +139,7 @@ Giải thích để anh tự kiểm tra lại:
 
 Mẫu tin nhắn mời thử nghiệm:
 ```
-Chào anh/chị, em đang đưa app học Bé Vui Học (Toán, Tiếng Việt, Tiếng Anh lớp 1–5, miễn phí, không quảng cáo) lên CH Play. Google yêu cầu 12 phụ huynh dùng thử 14 ngày. Anh/chị giúp em: gửi em địa chỉ Gmail đang dùng trên điện thoại Android, em sẽ gửi link tham gia. Chỉ cần cài, cho con dùng vài lần và không gỡ app trong 14 ngày. Cảm ơn anh/chị nhiều!
+Chào anh/chị, em đang đưa app học Cú Học Giỏi (Toán, Tiếng Việt, Tiếng Anh lớp 1–5, miễn phí, không quảng cáo) lên CH Play. Google yêu cầu 12 phụ huynh dùng thử 14 ngày. Anh/chị giúp em: gửi em địa chỉ Gmail đang dùng trên điện thoại Android, em sẽ gửi link tham gia. Chỉ cần cài, cho con dùng vài lần và không gỡ app trong 14 ngày. Cảm ơn anh/chị nhiều!
 ```
 
 ---
