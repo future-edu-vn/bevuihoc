@@ -1,0 +1,103 @@
+name: Build APK
+
+# Build lại APK mỗi khi có thay đổi trên nhánh main, hoặc khi bấm "Run workflow".
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'manifest.json', 'icon-*.png', 'hinh/**', 'android-app/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Cài Capacitor
+        run: npm install --no-audit --no-fund
+
+      - name: Chuẩn bị bản web
+        run: node prepare-web.js
+
+      - name: Tạo dự án Android
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Biểu tượng ứng dụng
+        continue-on-error: true
+        run: |
+          mkdir -p assets
+          cp ../icon-512.png assets/icon-only.png
+          cp ../icon-512.png assets/icon-foreground.png
+          npx @capacitor/assets generate --android --iconBackgroundColor '#FFF7E8' --splashBackgroundColor '#FFF7E8'
+
+      - name: Số phiên bản
+        run: |
+          sed -i "s/versionCode [0-9]*/versionCode ${GITHUB_RUN_NUMBER}/; s/versionName \"[^\"]*\"/versionName \"1.0.${GITHUB_RUN_NUMBER}\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+
+      - name: Build APK
+        working-directory: android-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease assembleDebug
+
+      - name: Ký APK
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          mkdir -p ../dist
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > ks.jks
+            "$BT/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+            "$BT/apksigner" sign --ks ks.jks --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out ../dist/BeVuiHoc-1.0.${GITHUB_RUN_NUMBER}.apk aligned.apk
+            "$BT/apksigner" verify ../dist/BeVuiHoc-1.0.${GITHUB_RUN_NUMBER}.apk
+            rm -f ks.jks aligned.apk
+            echo "SIGNED=1" >> $GITHUB_ENV
+          else
+            echo "::warning::Chưa có khóa ký trong Secrets: tạo bản debug (không cài đè lên được các bản sau)"
+            cp android/app/build/outputs/apk/debug/app-debug.apk ../dist/BeVuiHoc-1.0.${GITHUB_RUN_NUMBER}-debug.apk
+            echo "SIGNED=0" >> $GITHUB_ENV
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BeVuiHoc-apk
+          path: dist/*.apk
+
+      - name: Đăng lên Releases
+        if: env.SIGNED == '1'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Bé Vui Học 1.0.${{ github.run_number }}
+          body: |
+            Bản APK cho Android. Tải tệp .apk bên dưới, mở trên điện thoại và cho phép cài từ nguồn này.
+            Ứng dụng chạy offline, không thu thập dữ liệu.
+          files: dist/*.apk
