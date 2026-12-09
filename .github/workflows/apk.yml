@@ -47,12 +47,9 @@ jobs:
           npx cap sync android
 
       - name: Biểu tượng ứng dụng
-        continue-on-error: true
         run: |
-          mkdir -p assets
-          cp ../icon-512.png assets/icon-only.png
-          cp ../icon-512.png assets/icon-foreground.png
-          npx @capacitor/assets generate --android --iconBackgroundColor '#FFF7E8' --splashBackgroundColor '#FFF7E8'
+          pip install --quiet pillow
+          python3 icons.py
 
       - name: Số phiên bản
         run: |
