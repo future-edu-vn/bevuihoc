@@ -32,6 +32,15 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Bộ nhớ đệm Gradle (giảm tải xuống từ Maven, tránh lỗi 429)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-cap8-v1
+          restore-keys: gradle-${{ runner.os }}-
+
       - name: Android SDK có sẵn trên máy build
         run: echo "ANDROID_HOME=$ANDROID_HOME"; ls "$ANDROID_HOME/build-tools" | tail -3
 
@@ -60,7 +69,12 @@ jobs:
         working-directory: android-app/android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease assembleDebug
+          # Maven Central đôi khi trả lỗi 429 (quá nhiều yêu cầu): thử lại tối đa 3 lần
+          for i in 1 2 3; do
+            ./gradlew --no-daemon assembleRelease assembleDebug && exit 0
+            echo "Build lần $i lỗi, chờ $((i*60)) giây rồi thử lại"; sleep $((i*60))
+          done
+          exit 1
 
       - name: Ký APK
         env:
