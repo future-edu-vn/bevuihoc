@@ -14,7 +14,7 @@ Tệp tải lên: `CuHocGioi-1.0.x.aab` ở mục [Releases](https://github.com/
 | Mô tả ngắn | `Luyện Toán, Tiếng Việt, Tiếng Anh lớp 1–5. Miễn phí, không quảng cáo.` | 69/80 ký tự |
 | Biểu tượng | `bieu-tuong-512.png` (512×512) | |
 | Ảnh bìa | `anh-bia-1024x500.png` (1024×500) | |
-| Ảnh điện thoại | 8 ảnh trong thư mục `phone/` (1080×1920) | 2–8 ảnh |
+| Ảnh điện thoại | 8 ảnh trong thư mục `phone/` (1080×1920), ảnh 03 là trò chơi Câu cá | 2–8 ảnh |
 | Ảnh máy tính bảng 7 inch và 10 inch | 8 ảnh trong thư mục `tablet/` (1600×2560), dùng chung cho cả 2 mục | tối đa 8 ảnh mỗi mục |
 | Danh mục | Giáo dục (Education) | |
 | Thẻ | Giáo dục, Toán học, Ngôn ngữ, Trẻ em | chọn tối đa 5 |
