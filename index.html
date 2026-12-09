@@ -211,6 +211,7 @@ h2{margin:.3em 0}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 /* ---- Thích ứng máy tính / iPad / điện thoại ---- */
 #app{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:calc(48px + env(safe-area-inset-bottom));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.kbd{display:inline-block;padding:0 7px;border:2px solid #E9E4F7;border-radius:8px;background:#fff;font-weight:800}
 .kbdhint{display:none;text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 @media (hover:hover) and (pointer:fine){.kbdhint{display:block}.opts{counter-reset:o}.opts .opt{position:relative}.opts .opt::before{counter-increment:o;content:counter(o);position:absolute;top:8px;left:10px;font-size:13px;font-weight:800;color:var(--muted);border:2px solid #E9E4F7;border-radius:8px;padding:0 6px;line-height:20px}}
 @media (max-width:520px){.grade-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gcard{font-size:20px;padding:16px 4px;border-radius:20px}.gcard .ic{font-size:40px}.gcard small{font-size:12px}}
@@ -1526,7 +1527,7 @@ const TOPICS = {}; let ALLW = [];
 Object.values(GRADES).flat().forEach(t => TOPICS[t.id] = t);
 
 /* ---------- state ---------- */
-const APP_VERSION = 'cd-2026.12.09';
+const APP_VERSION = 'cd-2026.12.09b';
 const KEY = 'beVuiHocCongDong_v1';
 const DEF = { name: '', stars: 0, starsEver: 0, p: {}, recent: [], days: {}, streak: { last: '', count: 0 }, custom: '', lastBackup: 0, firstUse: 0, dEn: {}, dMa: {}, dVi: {}, balDay: '', power: 0, chests: 0, settings: { rate: 0.8, n: 8, sound: true, easy: false, voice: '', breakMin: 30, goal: 15, rotate: 'soft', grade: 3 } };
 function fresh() { return JSON.parse(JSON.stringify(DEF)); }
@@ -1712,6 +1713,7 @@ function view(title, body, back) {
   app.innerHTML = `<header class="top"><button class="btn-back" id="backBtn" aria-label="Quay lại" ${back ? '' : 'style="visibility:hidden"'}>⬅</button><h1>${title}</h1><div class="star-count">⭐ <b id="starNum">${S.stars}</b></div></header>${body}`;
   if (typeof back === 'function') $('#backBtn').onclick = () => { backNav = true; try { back(); } finally { backNav = false; } };
   restoreTo(backNav ? (SCR[key] || 0) : 0); fabKid();
+  $$('[data-setup]').forEach(b => b.onclick = () => setupGuide(key === 'Góc phụ huynh' ? parentView : /Tiếng Việt/.test(key) ? viHub : home));
   return viewId;
 }
 function needBreak() { return false; } /* đã thay bằng BreakTimer tính theo thời gian học thực */
@@ -1880,10 +1882,10 @@ function home() {
       ${S.balDay === today() ? '<div class="okbal">🌈 Hôm nay con đã học đều cả 3 môn. Giỏi quá!</div>' : ''}</div>
     ${nearENHtml()}
     <div class="sgrid">${Object.entries(SUBJECTS).map(([k, s]) => `<button class="scard" data-sub="${k}" style="--c:${s.color}">${k === nx && S.balDay !== today() ? '<span class="rib">Nên học tiếp</span>' : ''}<span class="ic">${s.icon}</span><b>${s.name}</b><small>${sub[k]}</small></button>`).join('')}</div>
-    <div class="row2"><button class="soft" id="stk">🏆 Bộ sưu tập${canBuy() ? ' <span class="dot">🎁</span>' : ''}</button><button class="soft" id="guide">📘 Hướng dẫn</button><button class="soft" id="about">ℹ️ Giới thiệu</button><button class="soft" id="par">👨‍👩‍👦 Góc phụ huynh${needBackup() ? ' <span class="dot">🔔</span>' : ''}</button></div>`);
+    <div class="row2"><button class="soft" id="stk">🏆 Bộ sưu tập${canBuy() ? ' <span class="dot">🎁</span>' : ''}</button><button class="soft" id="guide">📘 Hướng dẫn</button><button class="soft" id="setup">📲 Cài đặt & giọng đọc${!voiceOk().en || !voiceOk().vi ? ' <span class="dot">🔇</span>' : ''}</button><button class="soft" id="about">ℹ️ Giới thiệu</button><button class="soft" id="par">👨‍👩‍👦 Góc phụ huynh${needBackup() ? ' <span class="dot">🔔</span>' : ''}</button></div>`);
   $$('[data-sub]').forEach(b => b.onclick = () => enterSubj(b.dataset.sub));
   if (!S.gradeSet && !document.querySelector('.overlay')) askGrade();
-  $('#stk').onclick = () => stickers(home); $('#par').onclick = parentGate; $('#guide').onclick = guideEN; $('#about').onclick = aboutApp;
+  $('#stk').onclick = () => stickers(home); $('#par').onclick = parentGate; $('#guide').onclick = guideEN; $('#about').onclick = aboutApp; $('#setup').onclick = () => setupGuide(home);
   onHome = true; restoreTo(SCR.home || 0); fabKid();
 }
 
@@ -3284,7 +3286,7 @@ function viHub(g) {
   view(`📝 Tiếng Việt lớp ${g}`, `
     ${subjBar('vi')}
     ${gradeTabs(g, 'vgt')}
-    ${!HAS_VI() ? `<div class="note">🔇 Máy chưa có giọng đọc tiếng Việt nên không nghe được câu hỏi. Con vẫn học được bình thường. (Bố mẹ xem cách cài trong Góc phụ huynh.)</div>` : ''}
+    ${!HAS_VI() ? `<div class="note">🔇 Máy chưa có giọng đọc tiếng Việt nên không nghe được câu hỏi. Con vẫn học được bình thường. <button class="soft small" data-setup>📲 Xem cách cài</button></div>` : ''}
     ${due ? `<button class="cta" id="vrev">⭐ Ôn tập Tiếng Việt<small>${due} câu đến hạn ôn</small></button>` : ''}
     <div class="row2"><button class="primary" id="vmix" style="background:#2FBF71;box-shadow:0 6px 0 #1E9455">🎯 Thử thách lớp ${g}</button><button class="soft" id="vpow">⚡ Câu hỏi nâng cao</button></div>
     ${groups.map(gr => `<div class="sec-title">${gr}</div><div class="tgrid">${TS.filter(t => t.grp === gr).map(t => { const pct = viPct(t); return `<button class="tcard" data-v="${t.id}"><div class="ic">${t.icon}</div><div class="vi">${esc(t.name)}</div><div class="en">${esc(t.desc)}</div><div class="pb"><i style="width:${pct}%"></i></div><div class="pbl">${viLearned(t)}/${t.items.length} câu ${pct >= 100 ? '🏅' : ''}</div></button>`; }).join('')}</div>`).join('')}`, home);
@@ -3870,8 +3872,8 @@ function parentView() {
     <p class="muted" style="font-size:14px">“Đã thuộc” = con trả lời đúng ngay lần đầu ít nhất 3 lần qua các ngày khác nhau. Từ sai sẽ tự động được đưa vào mục “Ôn tập hôm nay”.</p></div>
   <div class="panel"><h3>📚 Học đều 3 môn</h3><table><tr><th>Môn</th><th>Hôm nay</th><th>7 ngày</th><th>Tiến độ</th></tr>${subjRows}</table>
     <p class="muted" style="font-size:14px">Chỉ tiêu mỗi môn: <b>${goalMin()} phút/ngày</b>. Đủ cả 3 môn trong ngày con được +5 ⭐. Thời gian chỉ được tính khi con đang làm bài trong môn đó (không tính lúc ở trang chủ, bộ sưu tập).</p></div>
-  ${!HAS_VI() ? `<div class="note">🔇 Máy chưa có giọng đọc <b>tiếng Việt</b> nên các câu Toán, Tiếng Việt không đọc thành tiếng (con vẫn học bình thường). iPad/iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng Linh. Windows: Cài đặt → Thời gian & ngôn ngữ → Ngôn ngữ → thêm Tiếng Việt kèm giọng nói. Android: Dịch vụ chuyển văn bản thành giọng nói của Google → tải gói Tiếng Việt.</div>` : ''}
-  ${!HAS_TTS || !voices.length ? `<div class="note">⚠️ Máy chưa có giọng đọc tiếng Anh nên ứng dụng sẽ không phát âm. Windows: Cài đặt → Thời gian & ngôn ngữ → Giọng nói → Thêm giọng English (US). Android: cài “Dịch vụ chuyển văn bản thành giọng nói của Google” và tải gói tiếng Anh. iPad/iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → English.</div>` : ''}
+  ${!voiceOk().en || !voiceOk().vi ? `<div class="note">🔇 Máy chưa có đủ giọng đọc (${!voiceOk().en ? 'tiếng Anh' : ''}${!voiceOk().en && !voiceOk().vi ? ', ' : ''}${!voiceOk().vi ? 'tiếng Việt' : ''}). <button class="soft small" data-setup>📲 Xem cách cài</button></div>` : ''}
+  <div class="panel"><h3>📲 Cài đặt, giọng đọc, chuyển máy</h3><p style="font-size:15px">Hướng dẫn cài app lên iPhone/iPad, Android, máy tính; cài giọng đọc Text-to-speech; chuyển tiến độ sang máy khác.</p><div class="row2"><button class="soft" data-setup>📲 Mở hướng dẫn</button></div></div>
   <div class="panel"><h3>⚙️ Cài đặt</h3>
     <label>Tên của con <input type="text" id="sName" value="${esc(S.name)}" placeholder="VD: Bin"></label>
     <label>Tốc độ đọc <input type="range" id="sRate" min="0.5" max="1.1" step="0.05" value="${st.rate}"><b id="rateV">${st.rate}</b><button class="soft small" id="test">🔊 Thử</button></label>
@@ -3995,6 +3997,99 @@ function askGrade() {
     <div class="gtabs">${[1, 2, 3, 4, 5].map(g => `<button data-gg="${g}">Lớp ${g}</button>`).join('')}</div></div>`;
   document.body.appendChild(o);
   o.querySelectorAll('[data-gg]').forEach(b => b.onclick = () => { S.settings.grade = +b.dataset.gg; S.gradeSet = 1; save(); o.remove(); maG = 0; viG = 0; home(); });
+}
+/* ---------- Cài đặt, giọng đọc, chuyển máy (hướng dẫn cho phụ huynh) ---------- */
+const WEB_URL = 'https://future-edu-vn.github.io/bevuihoc/';
+const APK_URL = 'https://github.com/future-edu-vn/bevuihoc/releases/latest';
+const TTS_PLAY = 'https://play.google.com/store/apps/details?id=com.google.android.tts';
+function devKind() {
+  const ua = navigator.userAgent || '';
+  if (window.IS_APK) return 'apk';
+  if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Android/.test(ua)) return 'android';
+  if (/Macintosh/.test(ua)) return 'mac';
+  return 'pc';
+}
+const isStandalone = () => window.IS_APK || (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const voiceOk = () => ({ en: HAS_TTS && voices.length > 0, vi: HAS_VI() });
+function setupGuide(back) {
+  SUBJ = null; back = typeof back === 'function' ? back : home;
+  const k = devKind(), v = voiceOk(), inst = isStandalone();
+  const NAME = { ios: 'iPhone / iPad', android: 'điện thoại / máy tính bảng Android', apk: 'ứng dụng Android (APK)', mac: 'máy Mac', pc: 'máy tính Windows' }[k];
+  const tab = (id, label) => `<button data-sk="${id}" class="${id === k || (k === 'apk' && id === 'android') ? 'on' : ''}">${label}</button>`;
+  const okb = b => b ? '<b style="color:#1E9455">✅ Đã có</b>' : '<b style="color:#D64545">⚠️ Chưa có</b>';
+  const INSTALL = {
+    ios: `<ol><li>Mở trang <b>${WEB_URL}</b> bằng <b>Safari</b> (không dùng Zalo hay Facebook để mở).</li>
+      <li>Bấm nút <b>Chia sẻ</b> <span class="kbd">⬆️</span> ở thanh dưới (iPad: góc trên bên phải).</li>
+      <li>Chọn <b>Thêm vào Màn hình chính</b> → <b>Thêm</b>.</li>
+      <li>Từ nay mở bằng biểu tượng <b>Bé Vui Học</b> trên màn hình. App chạy được cả khi mất mạng.</li></ol>`,
+    android: `<p><b>Cách 1 – Cài APK (khuyên dùng):</b></p><ol><li>Bấm <a href="${APK_URL}" target="_blank" rel="noopener">trang tải APK</a>, chọn tệp <b>BeVuiHoc-….apk</b>.</li>
+      <li>Mở tệp vừa tải. Nếu máy hỏi, bấm <b>Cài đặt</b> → cho phép <b>cài ứng dụng không rõ nguồn gốc</b> từ trình duyệt hoặc trình quản lý tệp.</li>
+      <li>Cài xong, mở <b>Bé Vui Học</b> từ màn hình chính.</li></ol>
+      <p><b>Cách 2 – Dùng web:</b> mở <b>${WEB_URL}</b> bằng <b>Chrome</b> → bấm <span class="kbd">⋮</span> → <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>).</p>`,
+    pc: `<ol><li>Mở <b>${WEB_URL}</b> bằng <b>Chrome</b> hoặc <b>Edge</b>.</li>
+      <li>Bấm biểu tượng <b>Cài đặt ứng dụng</b> <span class="kbd">⊕</span> ở cuối thanh địa chỉ (hoặc menu ⋮ → <b>Cài đặt Bé Vui Học</b>).</li>
+      <li>App có biểu tượng riêng trên máy, chạy được khi mất mạng.</li></ol>`
+  };
+  INSTALL.mac = INSTALL.pc; INSTALL.apk = `<p>Con đang dùng bản <b>ứng dụng Android</b>. Khi có bản mới, tải lại tệp APK ở <a href="${APK_URL}" target="_blank" rel="noopener">trang tải</a> và cài đè lên: tiến độ của con được giữ nguyên.</p>`;
+  const VOICE = {
+    ios: `<ol><li>Mở <b>Cài đặt</b> → <b>Trợ năng</b> → <b>Nội dung được đọc</b> → <b>Giọng nói</b>.</li>
+      <li><b>Tiếng Việt</b> → tải giọng <b>Linh</b> (bấm biểu tượng tải ☁️).</li>
+      <li><b>Tiếng Anh</b> → chọn <b>English (US)</b> → tải một giọng, ví dụ <b>Samantha</b>.</li>
+      <li>Đóng hẳn Bé Vui Học rồi mở lại, bấm nút <b>Thử giọng</b> bên dưới.</li>
+      <li>Nếu vẫn không có tiếng: tắt chế độ <b>Im lặng</b> (gạt nút bên hông máy) và tăng âm lượng.</li></ol>`,
+    android: `<ol><li>Cài <a href="${TTS_PLAY}" target="_blank" rel="noopener"><b>Dịch vụ lời nói của Google</b> (Speech Services by Google)</a> từ CH Play, hoặc cập nhật nếu máy đã có.</li>
+      <li>Mở <b>Cài đặt</b> → <b>Quản lý chung</b> (hoặc <b>Hệ thống</b>) → <b>Ngôn ngữ và bàn phím</b> → <b>Chuyển văn bản thành giọng nói</b>.</li>
+      <li>Chọn <b>Công cụ ưu tiên</b> là <b>Dịch vụ lời nói của Google</b>.</li>
+      <li>Bấm ⚙️ cạnh công cụ → <b>Cài đặt dữ liệu giọng nói</b> → tải <b>Tiếng Việt</b> và <b>English (United States)</b>.</li>
+      <li>Máy Samsung: có thể dùng luôn <b>Samsung TTS</b>, nhớ tải gói tiếng Việt.</li>
+      <li>Đóng hẳn Bé Vui Học rồi mở lại, bấm <b>Thử giọng</b> bên dưới.</li></ol>`,
+    pc: `<ol><li>Mở <b>Cài đặt</b> (Windows + I) → <b>Thời gian và ngôn ngữ</b> → <b>Giọng nói</b>.</li>
+      <li>Ở mục <b>Quản lý giọng nói</b>, bấm <b>Thêm giọng nói</b> → chọn <b>Tiếng Việt</b> (giọng An) và <b>English (United States)</b>.</li>
+      <li>Khởi động lại trình duyệt, mở lại Bé Vui Học và bấm <b>Thử giọng</b>.</li>
+      <li>Trình duyệt <b>Edge</b> có sẵn nhiều giọng đọc tự nhiên hơn Chrome.</li></ol>`,
+    mac: `<ol><li>Mở <b>Cài đặt hệ thống</b> → <b>Trợ năng</b> → <b>Nội dung được đọc</b> → <b>Giọng hệ thống</b> → <b>Quản lý giọng nói</b>.</li>
+      <li>Tải giọng <b>Linh</b> (Tiếng Việt) và một giọng <b>English (US)</b>.</li>
+      <li>Mở lại trình duyệt và bấm <b>Thử giọng</b>.</li></ol>`
+  };
+  VOICE.apk = VOICE.android;
+  const body = key => `
+    <div class="panel"><h3>📥 Cài ứng dụng lên ${{ ios: 'iPhone / iPad', android: 'Android', apk: 'Android', pc: 'máy tính', mac: 'máy Mac' }[key]}</h3>${inst && key === k && k !== 'apk' ? '<div class="note">✅ Máy này đang mở Bé Vui Học dạng ứng dụng rồi.</div>' : ''}${INSTALL[key]}</div>
+    <div class="panel"><h3>🔊 Cài giọng đọc (Text-to-speech)</h3>
+      <p class="muted" style="font-size:15px">App đọc câu hỏi bằng bộ đọc có sẵn của máy. Thiếu giọng nào thì phần đó không có tiếng (con vẫn học được).</p>${VOICE[key]}</div>`;
+  view('Cài đặt & giọng đọc', `
+    <div class="panel"><h3>📱 Máy này: ${NAME}</h3>
+      <table><tr><td>Giọng đọc tiếng Anh</td><td>${okb(v.en)}</td><td><button class="soft small" id="tEn">🔊 Thử giọng</button></td></tr>
+      <tr><td>Giọng đọc tiếng Việt</td><td>${okb(v.vi)}</td><td><button class="soft small" id="tVi">🔊 Thử giọng</button></td></tr>
+      <tr><td>Mở dạng ứng dụng (chạy offline)</td><td>${okb(inst)}</td><td></td></tr></table>
+      ${v.en && v.vi ? '<p style="font-size:15px">Máy đã sẵn sàng. Bấm <b>Thử giọng</b> để nghe thử.</p>' : '<p style="font-size:15px">Làm theo hướng dẫn bên dưới để cài phần còn thiếu.</p>'}</div>
+    <div class="gtabs" id="sktab">${tab('ios', '🍎 iPhone/iPad')}${tab('android', '🤖 Android')}${tab('pc', '💻 Máy tính')}</div>
+    <div id="skbody">${body(k === 'mac' ? 'mac' : k)}</div>
+    <div class="panel"><h3>🔁 Dùng trên nhiều máy, chuyển sang máy mới</h3>
+      <p style="font-size:15px">Để bảo vệ quyền riêng tư, Bé Vui Học <b>không có tài khoản</b> và không gửi dữ liệu lên mạng. Tiến độ nằm trên từng máy. Muốn chuyển sang máy khác:</p>
+      <ol><li>Trên máy cũ: <b>Góc phụ huynh</b> → <b>Sao lưu / chuyển máy</b> → <b>Tải file sao lưu</b>.</li>
+      <li>Gửi tệp <b>sao-luu-be-vui-hoc-….json</b> sang máy mới (Zalo “Truyền file”, Gmail, Google Drive, AirDrop…).</li>
+      <li>Trên máy mới: cài Bé Vui Học → <b>Góc phụ huynh</b> → <b>Nhập file sao lưu</b> → chọn tệp vừa nhận.</li></ol>
+      <p class="muted" style="font-size:14px">Lưu ý: nhập file sẽ <b>thay thế</b> tiến độ đang có trên máy mới. Hai máy dùng song song sẽ có tiến độ riêng.</p>
+      <p style="font-size:15px">Gửi đường dẫn cho phụ huynh khác hoặc mở trên máy khác:</p>
+      <div class="row2"><button class="soft" id="shareW">🌐 Chia sẻ trang web</button><button class="soft" id="shareA">🤖 Chia sẻ link tải APK</button></div></div>
+    <div class="panel"><h3>❓ Hay gặp</h3><ul class="tips">
+      <li><b>Không nghe thấy gì:</b> kiểm tra âm lượng, tắt chế độ im lặng, rồi làm phần “Cài giọng đọc”. Sau khi cài phải <b>đóng hẳn app và mở lại</b>.</li>
+      <li><b>Mất tiến độ:</b> thường do xóa dữ liệu trình duyệt hoặc gỡ app. Nên <b>tải file sao lưu</b> mỗi tháng.</li>
+      <li><b>Android báo “ứng dụng không an toàn”:</b> do APK không tải từ CH Play. Chỉ tải từ <a href="${APK_URL}" target="_blank" rel="noopener">trang chính thức</a>, rồi bấm <b>Vẫn cài đặt</b>.</li>
+      <li><b>Mở link từ Zalo/Facebook bị lỗi:</b> bấm ⋯ → <b>Mở bằng trình duyệt</b> (Safari hoặc Chrome).</li>
+      <li>Góp ý, báo lỗi: <a href="mailto:${CONTACT}">${CONTACT}</a></li></ul></div>`, back);
+  const bindTabs = () => $$('#sktab [data-sk]').forEach(b => b.onclick = () => { $$('#sktab button').forEach(x => x.classList.toggle('on', x === b)); $('#skbody').innerHTML = body(b.dataset.sk); });
+  bindTabs();
+  $('#tEn').onclick = () => { say('Hello! Let\'s learn English together.'); if (!voiceOk().en) toast('Máy chưa có giọng tiếng Anh', 'no'); };
+  $('#tVi').onclick = () => { sayVi('Chào con! Mình cùng học Toán và Tiếng Việt nhé.'); if (!voiceOk().vi) toast('Máy chưa có giọng tiếng Việt', 'no'); };
+  const share = (url, title) => {
+    if (navigator.share) navigator.share({ title, text: 'Bé Vui Học: luyện Toán, Tiếng Việt, Tiếng Anh lớp 1–5, miễn phí', url }).catch(() => { });
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Đã chép đường dẫn', 'ok'), () => prompt('Chép đường dẫn:', url));
+    else prompt('Chép đường dẫn:', url);
+  };
+  $('#shareW').onclick = () => share(WEB_URL, 'Bé Vui Học');
+  $('#shareA').onclick = () => share(APK_URL, 'Bé Vui Học cho Android');
 }
 /* ---------- Giới thiệu, điều khoản (bản cộng đồng) ---------- */
 const CONTACT = 'sondn3105@gmail.com';

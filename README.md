@@ -6,6 +6,7 @@ bộ sách Kết nối tri thức với cuộc sống và Tiếng Anh Global Suc
 - **Dùng trên web:** https://future-edu-vn.github.io/bevuihoc/ (mở trên iPad/điện thoại → Thêm vào Màn hình chính)
 - **Android:** tải tệp `.apk` ở mục [Releases](https://github.com/future-edu-vn/bevuihoc/releases)
 - Miễn phí, không quảng cáo, không tài khoản, chạy được khi mất mạng.
+- **Hướng dẫn cài đặt, cài giọng đọc, chuyển máy:** [HUONG-DAN.md](HUONG-DAN.md)
 
 ## Quyền riêng tư
 Ứng dụng không thu thập và không gửi đi bất kỳ dữ liệu nào. Tên của con, sao, nhãn dán và tiến độ chỉ lưu trên thiết bị.

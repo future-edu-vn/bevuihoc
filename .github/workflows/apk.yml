@@ -112,4 +112,5 @@ jobs:
           body: |
             Bản APK cho Android. Tải tệp .apk bên dưới, mở trên điện thoại và cho phép cài từ nguồn này.
             Ứng dụng chạy offline, không thu thập dữ liệu.
+            Hướng dẫn cài đặt và cài giọng đọc tiếng Việt, tiếng Anh: https://github.com/future-edu-vn/bevuihoc/blob/main/HUONG-DAN.md
           files: dist/*.apk
