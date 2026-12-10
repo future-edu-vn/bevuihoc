@@ -2,6 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#FFF7E8">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1558,7 +1560,7 @@ const TOPICS = {}; let ALLW = [];
 Object.values(GRADES).flat().forEach(t => TOPICS[t.id] = t);
 
 /* ---------- state ---------- */
-const APP_VERSION = 'cd-2026.12.09c';
+const APP_VERSION = 'cd-2026.12.10';
 const KEY = 'beVuiHocCongDong_v1';
 const DEF = { name: '', stars: 0, starsEver: 0, p: {}, recent: [], days: {}, streak: { last: '', count: 0 }, custom: '', lastBackup: 0, firstUse: 0, dEn: {}, dMa: {}, dVi: {}, balDay: '', power: 0, chests: 0, settings: { rate: 0.8, n: 8, sound: true, easy: false, voice: '', breakMin: 30, goal: 15, rotate: 'soft', grade: 3 } };
 function fresh() { return JSON.parse(JSON.stringify(DEF)); }
@@ -1574,7 +1576,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 function rebuildCustom() {
   const words = [], sents = [];
   String(S.custom || '').split('\n').forEach(l => {
-    l = l.trim(); if (!l) return;
+    l = l.replace(/[<>`"]/g, '').trim(); if (!l) return;
     if (l[0] === '>') { const [en, vi] = l.slice(1).split('|').map(x => (x || '').trim()); if (en) sents.push({ id: 'my#' + en, en, vi: vi || '', topic: 'my' }); return; }
     const [en, vi, pic] = l.split('|').map(x => (x || '').trim());
     if (en && !words.some(w => w.en === en)) words.push({ id: 'my:' + en, en, vi: vi || '', pic: pic || '', topic: 'my' });
@@ -3666,7 +3668,7 @@ const arcPicker = (kind, fallback) => kind === 'rand' ? (it, done, st) => arcSho
 
 /* ---------- Bạn đồng hành ---------- */
 const BUDDIES = ['🦉', '🐻', '🐰', '🦊', '🐼', '🐱', '🐯', '🦄', '🐶', '🐲', '🐵', '🐧'];
-const buddyEmoji = () => S.buddy || '🦉';
+const buddyEmoji = () => esc(S.buddy || '🦉');
 function pickBuddy(after) {
   const o = document.createElement('div'); o.className = 'overlay';
   o.innerHTML = `<div class="box"><h2>Chọn bạn đồng hành</h2><p>Bạn ấy sẽ cùng con chơi và học mỗi ngày.</p>
@@ -4076,6 +4078,7 @@ function parentView() {
     <label><input type="checkbox" id="sEasy" ${st.easy ? 'checked' : ''}> Chế độ dễ: tối đa 3 đáp án, gợi ý sẵn chữ cái đầu khi ghép chữ</label>
     <label><input type="checkbox" id="sSound" ${st.sound ? 'checked' : ''}> Âm thanh hiệu ứng</label>
     <p class="muted" style="font-size:14px">Ứng dụng tự điều chỉnh: con sai nhiều thì chỉ còn 2 đáp án; con làm tốt thì tăng lên 4 đáp án.</p></div>
+  ${updPanel()}
   <div class="panel"><h3>❗ Từ con hay nhầm</h3>${hard.length ? `<table>${hard.map(w => `<tr><td><button class="soft small" data-say="${esc(w.en)}">🔊</button></td><td><b>${esc(w.en)}</b></td><td>${esc(w.vi)}</td><td>sai ${S.p[w.id].w} lần</td><td>${'⭐'.repeat(lv(w.id)) || '—'}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>'}</div>
   <div class="panel"><h3>❗ Câu Toán, Tiếng Việt con hay sai</h3>${hard2.length ? `<table>${hard2.map(([[m, t], v]) => `<tr><td>${m}</td><td><b>${esc(t)}</b></td><td>sai ${v.w} lần</td><td>${'⭐'.repeat(v.b) || '—'}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>'}</div>
   <div class="panel"><h3>📈 Tiến độ Toán lớp ${curGrade()}</h3><p class="muted">⚡ Thử thách sức mạnh: con đã mở <b>${S.chests || 0}</b> rương báu vật.</p><table>${maTopicsOf(curGrade()).map(t => `<tr><td>${t.icon} ${t.name}</td><td style="width:40%"><div class="pb"><i style="width:${maPct(t.id)}%"></i></div></td><td>${t.facts ? factLearned(t.facts) + '/80' : 'mức ' + maLvl(t.id) + '/3'}</td></tr>`).join('')}</table></div>
@@ -4102,7 +4105,7 @@ function parentView() {
     <li>Ngồi cùng con ở trò “Làm quen”, đọc to theo cùng con.</li></ul></div>`, home);
   const set = (k, v) => { S.settings[k] = v; save(); };
   if ($('#aboutL')) $('#aboutL').onclick = e => { e.preventDefault(); aboutApp(); };
-  $('#sName').onchange = e => { S.name = e.target.value.trim(); save(); };
+  $('#sName').onchange = e => { S.name = e.target.value.replace(/[<>`"]/g, '').trim().slice(0, 30); save(); };
   $('#sRate').oninput = e => { set('rate', +e.target.value); $('#rateV').textContent = e.target.value; };
   $('#test').onclick = () => say('Hello! Let\'s learn English together.');
   $('#sVoice').onchange = e => set('voice', e.target.value);
@@ -4115,11 +4118,12 @@ function parentView() {
   $('#sBreak').onchange = e => set('breakMin', +e.target.value);
   $('#sEasy').onchange = e => set('easy', e.target.checked);
   $('#sSound').onchange = e => set('sound', e.target.checked);
+  updBind();
   $$('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
   $('#saveCustom').onclick = () => { S.custom = $('#custom').value; save(); rebuildCustom(); toast(`Đã lưu ${TOPICS.my.words.length} từ, ${TOPICS.my.sents.length} câu`, 'ok'); };
   $('#exp').onclick = () => { S.lastBackup = Date.now(); save(); const fn = `sao-luu-cu-hoc-gioi-${today()}.json`; if (window.apkSaveFile) { window.apkSaveFile(fn, JSON.stringify(S)).then(() => toast('Đã tạo file sao lưu. Chọn nơi lưu: Drive, Zalo, Gmail…', 'ok'), () => toast('Chưa lưu được file sao lưu', 'no')); setTimeout(parentView, 300); return; } setTimeout(parentView, 300); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `sao-luu-cu-hoc-gioi-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); };
   $('#imp').onclick = () => $('#impF').click();
-  $('#impF').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || typeof o !== 'object' || !o.p) throw 0; o.parentPw = S.parentPw; delete o._ps; localStorage.setItem(KEY, JSON.stringify(o)); S = load(); rebuildCustom(); toast('Đã nhập dữ liệu', 'ok'); parentView(); } catch (x) { toast('File không hợp lệ', 'no'); } }; r.readAsText(f); };
+  $('#impF').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || typeof o !== 'object' || Array.isArray(o) || !o.p || typeof o.p !== 'object' || r.result.length > 3e6) throw 0; if (typeof o.name !== 'string') o.name = ''; o.name = o.name.replace(/[<>`"]/g, '').slice(0, 30); if (typeof o.custom !== 'string') o.custom = ''; if (typeof o.buddy !== 'string' || o.buddy.length > 8) delete o.buddy; delete o.updSkip; delete o.updAt; delete o.seenBuild; o.parentPw = S.parentPw; delete o._ps; localStorage.setItem(KEY, JSON.stringify(o)); S = load(); rebuildCustom(); toast('Đã nhập dữ liệu', 'ok'); parentView(); } catch (x) { toast('File không hợp lệ', 'no'); } }; r.readAsText(f); };
   $('#reset').onclick = () => { if (confirm('Xóa toàn bộ tiến độ học, sao và nhãn dán của con? (Cài đặt và danh sách từ bố mẹ thêm vẫn được giữ)')) { const keep = { settings: S.settings, custom: S.custom, name: S.name, parentPw: S.parentPw }; S = Object.assign(fresh(), keep); save(); parentView(); } };
 }
 
@@ -4361,6 +4365,70 @@ const BreakTimer = (() => {
   return {};
 })();
 
+/* ---------- Bản APK: báo bản mới và "Có gì mới" ---------- */
+const UPD_API = 'https://api.github.com/repos/future-edu-vn/bevuihoc/releases/latest';
+const APKI = window.APK_INFO || null;               /* do prepare-web.js chèn khi đóng gói APK */
+const updOn = () => !!(window.IS_APK && APKI && APKI.channel === 'apk');
+const apkVer = n => '1.0.' + n;
+const cleanTxt = s => String(s || '').replace(/[<>`]/g, '').slice(0, 200);
+function relNotes(body) {
+  const m = String(body || '').match(/<!--moi-->([\s\S]*?)<!--\/moi-->/);
+  return (m ? m[1] : '').split('\n').map(l => l.trim()).filter(l => /^[-*•]/.test(l)).map(l => cleanTxt(l.replace(/^[-*•]\s*/, ''))).filter(Boolean).slice(0, 8);
+}
+function updBox(emo, title, notes, btns) {
+  const o = document.createElement('div'); o.className = 'overlay';
+  o.innerHTML = `<div class="box"><div class="emo">${emo}</div><h2>${esc(title)}</h2>${notes.length ? `<ul style="text-align:left;font-size:16px;line-height:1.5;margin:8px 0 14px">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}<div class="row2">${btns.map((b, i) => `<button class="${b.cls || 'soft'}" data-ub="${i}">${b.t}</button>`).join('')}</div></div>`;
+  document.body.appendChild(o);
+  o.querySelectorAll('[data-ub]').forEach(b => b.onclick = () => { o.remove(); const f = btns[+b.dataset.ub].f; if (f) f(); });
+}
+function whatsNew() {
+  if (!updOn()) return;
+  const seen = +S.seenBuild || 0;
+  if (seen >= APKI.build) return;
+  S.seenBuild = APKI.build; save();
+  if (!seen || !(APKI.notes || []).length) return;   /* cài lần đầu: không cần báo */
+  updBox('🎉', 'Có gì mới trong bản ' + apkVer(APKI.build), APKI.notes.map(cleanTxt), [{ t: 'Con biết rồi', cls: 'primary' }]);
+}
+async function updCheck(manual) {
+  if (!updOn()) return;
+  if (!manual && (S.settings.updChk === false || navigator.onLine === false || Date.now() - (+S.updAt || 0) < 20 * 3600e3)) return;
+  let r;
+  try {
+    const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 8000);
+    const res = await fetch(UPD_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ac.signal });
+    clearTimeout(tm); if (!res.ok) throw 0; r = await res.json();
+  } catch (e) { if (manual) toast('Chưa kiểm tra được. Máy cần kết nối mạng', 'no'); return; }
+  S.updAt = Date.now(); save();
+  const n = +(String(r.tag_name || '').match(/^v1\.0\.(\d+)$/) || [])[1] || 0;
+  const apk = (r.assets || []).find(a => /^CuHocGioi-1\.0\.\d+\.apk$/.test(a.name || ''));
+  const url = apk && /^https:\/\/github\.com\/future-edu-vn\/bevuihoc\/releases\/download\//.test(apk.browser_download_url) ? apk.browser_download_url : 'https://github.com/future-edu-vn/bevuihoc/releases/latest';
+  if (n <= APKI.build) { if (manual) toast('Máy đang dùng bản mới nhất ' + apkVer(APKI.build) + ' ✓', 'ok'); return; }
+  if (!manual && +S.updSkip === n) return;
+  updBox('🆕', 'Có bản mới ' + apkVer(n), relNotes(r.body), [
+    { t: '⬇️ Tải bản mới', cls: 'primary', f: () => updGate(url) },
+    { t: 'Để sau', f: () => { S.updSkip = n; save(); } }]);
+}
+/* Bố mẹ xác nhận bằng phép tính trước khi mở trình duyệt tải tệp */
+function updGate(url) {
+  const x = ri(6, 9), y = ri(6, 9);
+  const o = document.createElement('div'); o.className = 'overlay';
+  o.innerHTML = `<div class="box"><div class="emo">🔒</div><p>Dành cho bố mẹ: ${x} × ${y} = ?</p><input type="text" inputmode="numeric" class="pw" id="ugA" autocomplete="off"><p class="muted" style="font-size:14px">Máy sẽ mở trình duyệt để tải tệp .apk. Mở tệp vừa tải để cài đè lên bản cũ, tiến độ của con được giữ nguyên.</p><div class="row2"><button class="primary" id="ugOk">Tải</button><button class="soft" id="ugNo">Hủy</button></div></div>`;
+  document.body.appendChild(o);
+  o.querySelector('#ugNo').onclick = () => o.remove();
+  o.querySelector('#ugOk').onclick = () => { if (+o.querySelector('#ugA').value.replace(/\D/g, '') !== x * y) { toast('Kết quả chưa đúng', 'no'); return; } o.remove(); location.href = url; };
+}
+function updPanel() {
+  if (!updOn()) return '';
+  return `<div class="panel"><h3>🆕 Phiên bản</h3><p style="font-size:15px">Đang dùng bản <b>${apkVer(APKI.build)}</b>.</p>
+    <label><input type="checkbox" id="sUpd" ${S.settings.updChk !== false ? 'checked' : ''}> Tự kiểm tra bản mới mỗi ngày một lần (khi có mạng; không gửi dữ liệu của con)</label>
+    <div class="row2"><button class="soft" id="updNow">🔄 Kiểm tra bản mới</button></div></div>`;
+}
+function updBind() {
+  if (!updOn()) return;
+  $('#sUpd').onchange = e => { S.settings.updChk = e.target.checked; save(); };
+  $('#updNow').onclick = () => updCheck(true);
+}
+if (updOn()) setTimeout(() => { whatsNew(); setTimeout(() => { if (!document.querySelector('.overlay')) updCheck(false); }, 1500); }, 2500);
 home();
 /* cài chế độ offline; khi có bản mới thì tự tải lại (đợi về trang chủ nếu con đang chơi) */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.NO_SW) {

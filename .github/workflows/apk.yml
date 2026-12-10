@@ -22,6 +22,8 @@ jobs:
         working-directory: android-app
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -47,8 +49,8 @@ jobs:
       - name: Cài Capacitor
         run: npm install --no-audit --no-fund
 
-      - name: Chuẩn bị bản web
-        run: node prepare-web.js
+      - name: Chuẩn bị bản web (kênh APK tải về, có báo bản mới)
+        run: BUILD=${GITHUB_RUN_NUMBER} CHANNEL=apk node prepare-web.js
 
       - name: Tạo dự án Android
         run: |
@@ -71,10 +73,32 @@ jobs:
           chmod +x gradlew
           # Maven Central đôi khi trả lỗi 429 (quá nhiều yêu cầu): thử lại tối đa 3 lần
           for i in 1 2 3; do
-            ./gradlew --no-daemon assembleRelease assembleDebug bundleRelease && exit 0
+            ./gradlew --no-daemon assembleRelease assembleDebug && exit 0
             echo "Build lần $i lỗi, chờ $((i*60)) giây rồi thử lại"; sleep $((i*60))
           done
           exit 1
+
+      - name: Build AAB cho CH Play (kênh play, không tự báo bản mới)
+        run: |
+          BUILD=${GITHUB_RUN_NUMBER} CHANNEL=play node prepare-web.js
+          npx cap copy android
+          cd android
+          for i in 1 2 3; do
+            ./gradlew --no-daemon bundleRelease && exit 0
+            echo "Build lần $i lỗi, chờ $((i*60)) giây rồi thử lại"; sleep $((i*60))
+          done
+          exit 1
+
+      - name: Có đăng bản mới lên Releases không?
+        run: |
+          # Chỉ đăng khi tệp thay-doi.txt thay đổi (hoặc bấm Run workflow), để người dùng không bị báo bản mới liên tục
+          PUBLISH=0
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then PUBLISH=1; fi
+          BEFORE="${{ github.event.before }}"
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -qx 'android-app/thay-doi.txt' && PUBLISH=1
+          fi
+          echo "PUBLISH=$PUBLISH" >> $GITHUB_ENV; echo "PUBLISH=$PUBLISH"
 
       - name: Ký APK
         env:
@@ -90,6 +114,23 @@ jobs:
             "$BT/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
             "$BT/apksigner" sign --ks ks.jks --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk aligned.apk
             "$BT/apksigner" verify ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk
+            CERT=$("$BT/apksigner" verify --print-certs ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk | grep -m1 'SHA-256 digest' | awk -F': ' '{print $2}')
+            SUM=$(sha256sum ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk | cut -d' ' -f1)
+            {
+              echo "## Có gì mới"
+              echo "<!--moi-->"
+              grep '^-' thay-doi.txt | sed 's/[<>\`]//g'
+              echo "<!--/moi-->"
+              echo
+              echo "Bản APK cho Android. Tải tệp .apk bên dưới, mở trên điện thoại và cho phép cài từ nguồn này. Cài đè lên bản cũ, tiến độ của con được giữ nguyên."
+              echo "(Tệp .aab chỉ dùng để tải lên CH Play, không cài trực tiếp được.)"
+              echo
+              echo "**Kiểm tra tệp chính chủ**"
+              echo "- SHA-256 của tệp .apk: \`$SUM\`"
+              echo "- SHA-256 chứng chỉ ký: \`$CERT\`"
+              echo
+              echo "Hướng dẫn cài đặt và cài giọng đọc: https://github.com/future-edu-vn/bevuihoc/blob/main/HUONG-DAN.md"
+            } > ../dist/release-notes.md
             # Tệp .aab để tải lên CH Play (ký bằng cùng khóa, dùng làm "khóa tải lên")
             cp android/app/build/outputs/bundle/release/app-release.aab ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.aab
             jarsigner -keystore ks.jks -storepass "$KS_PASS" -keypass "$KEY_PASS" -sigalg SHA256withRSA -digestalg SHA-256 ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.aab "$KEY_ALIAS"
@@ -104,19 +145,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: CuHocGioi-apk-aab
-          path: dist/*
+          path: |
+            dist/*.apk
+            dist/*.aab
 
       - name: Đăng lên Releases
-        if: env.SIGNED == '1'
+        if: env.SIGNED == '1' && env.PUBLISH == '1'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Cú Học Giỏi 1.0.${{ github.run_number }}
-          body: |
-            Bản APK cho Android. Tải tệp .apk bên dưới, mở trên điện thoại và cho phép cài từ nguồn này.
-            (Tệp .aab chỉ dùng để tải lên CH Play, không cài trực tiếp được.)
-            Ứng dụng chạy offline, không thu thập dữ liệu.
-            Hướng dẫn cài đặt và cài giọng đọc tiếng Việt, tiếng Anh: https://github.com/future-edu-vn/bevuihoc/blob/main/HUONG-DAN.md
+          body_path: dist/release-notes.md
           files: |
             dist/*.apk
             dist/*.aab

@@ -2,5 +2,9 @@
   "appId": "vn.futureedu.bevuihoc",
   "appName": "Cú Học Giỏi",
   "webDir": "www",
-  "android": { "allowMixedContent": false, "backgroundColor": "#FFF7E8" }
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FFF7E8",
+    "webContentsDebuggingEnabled": false
+  }
 }

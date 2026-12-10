@@ -1,0 +1,6 @@
+# Ghi những điểm mới của bản sắp phát hành, mỗi dòng bắt đầu bằng dấu "-".
+# Khi tệp này thay đổi trên nhánh main, máy build sẽ đăng bản mới lên Releases
+# và ứng dụng APK trên máy người dùng sẽ báo "Có bản mới" kèm các dòng dưới đây.
+- Ứng dụng tự báo khi có bản mới và cho biết bản mới có gì thay đổi.
+- Bố mẹ bật hoặc tắt việc tự kiểm tra bản mới trong Góc phụ huynh.
+- Tăng cường bảo mật: chặn tải mã lạ, kiểm tra kỹ file sao lưu khi nhập.
