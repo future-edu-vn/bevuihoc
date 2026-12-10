@@ -15,7 +15,7 @@ Mở link từ Zalo hoặc Facebook mà bị lỗi: bấm **⋯ → Mở bằng 
 
 **Cập nhật bản APK.** Khi có bản mới, ứng dụng hiện thông báo **“Có bản mới”** kèm danh sách thay đổi. Bấm **Tải bản mới**, nhập kết quả phép tính dành cho bố mẹ, rồi mở tệp vừa tải để cài đè. Tiến độ của con được giữ nguyên. Có thể tắt tự kiểm tra hoặc bấm kiểm tra ngay trong **Góc phụ huynh → 🆕 Phiên bản**. Các bản 1.0.9 trở về trước chưa có tính năng này, cần tải tay một lần.
 
-**Chỉ tải APK từ trang GitHub chính thức** (github.com/future-edu-vn/bevuihoc). Không cài tệp do người khác gửi qua Zalo, Facebook: tệp đó có thể đã bị sửa. Mỗi bản phát hành có ghi **mã SHA-256** của tệp và của chữ ký, dùng để đối chiếu khi cần.
+**Chỉ tải APK từ trang GitHub chính thức** (github.com/future-edu-vn/bevuihoc). Không cài tệp do người khác gửi qua Zalo, Facebook: tệp đó có thể đã bị sửa. Mỗi bản phát hành có ghi **mã SHA-256** của tệp và của chữ ký, dùng để đối chiếu khi cần. Chữ ký chính thức của Cú Học Giỏi luôn có SHA-256 chứng chỉ là `823ec837b8ff94b9f40b1756bf23de947ae19d5b1daecd11805f10cffd1152e2`. Tệp có chữ ký khác là tệp không phải do người phát triển phát hành.
 
 ## 2. Cài giọng đọc (Text-to-speech)
 
