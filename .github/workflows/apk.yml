@@ -114,7 +114,7 @@ jobs:
             "$BT/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
             "$BT/apksigner" sign --ks ks.jks --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk aligned.apk
             "$BT/apksigner" verify ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk
-            CERT=$("$BT/apksigner" verify --print-certs ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk | grep -m1 'SHA-256 digest' | awk -F': ' '{print $2}')
+            CERT=$("$BT/apksigner" verify --print-certs ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk | grep -m1 'SHA-256 digest' | awk '{print $NF}')
             SUM=$(sha256sum ../dist/CuHocGioi-1.0.${GITHUB_RUN_NUMBER}.apk | cut -d' ' -f1)
             {
               echo "## Có gì mới"
