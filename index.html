@@ -1560,7 +1560,7 @@ const TOPICS = {}; let ALLW = [];
 Object.values(GRADES).flat().forEach(t => TOPICS[t.id] = t);
 
 /* ---------- state ---------- */
-const APP_VERSION = 'cd-2026.12.10';
+const APP_VERSION = 'cd-2026.12.15';
 const KEY = 'beVuiHocCongDong_v1';
 const DEF = { name: '', stars: 0, starsEver: 0, p: {}, recent: [], days: {}, streak: { last: '', count: 0 }, custom: '', lastBackup: 0, firstUse: 0, dEn: {}, dMa: {}, dVi: {}, balDay: '', power: 0, chests: 0, settings: { rate: 0.8, n: 8, sound: true, easy: false, voice: '', breakMin: 30, goal: 15, rotate: 'soft', grade: 3 } };
 function fresh() { return JSON.parse(JSON.stringify(DEF)); }
@@ -1587,7 +1587,7 @@ function rebuildCustom() {
 rebuildCustom();
 /* chuyển tiến độ từ bản cũ (theo chủ đề) sang bản mới (theo Unit), khớp theo từ tiếng Anh */
 (function migrate() {
-  const old = Object.keys(S.p).filter(k => { const t = k.split(/[:#]/)[0]; return !TOPICS[t]; });
+  const old = Object.keys(S.p).filter(k => { const t = k.split(/[:#]/)[0]; return !TOPICS[t] && !['ma', 'vi', 'ex', 'exs'].includes(t); });
   if (!old.length) return;
   const best = {};
   old.forEach(k => { const en = k.replace(/^[^:#]*[:#]/, '').toLowerCase(); const p = S.p[k]; if (!best[en] || p.b > best[en].b) best[en] = p; delete S.p[k]; });
