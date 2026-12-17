@@ -1578,7 +1578,7 @@ const TOPICS = {}; let ALLW = [];
 Object.values(GRADES).flat().forEach(t => TOPICS[t.id] = t);
 
 /* ---------- state ---------- */
-const APP_VERSION = 'cd-2026.12.17';
+const APP_VERSION = 'cd-2026.12.17b';
 const KEY = 'beVuiHocCongDong_v1';
 const DEF = { name: '', stars: 0, starsEver: 0, p: {}, recent: [], days: {}, streak: { last: '', count: 0 }, custom: '', lastBackup: 0, firstUse: 0, dEn: {}, dMa: {}, dVi: {}, balDay: '', power: 0, chests: 0, settings: { rate: 0.8, n: 8, sound: true, easy: false, voice: '', breakMin: 30, goal: 15, rotate: 'soft', grade: 3 } };
 function fresh() { return JSON.parse(JSON.stringify(DEF)); }
@@ -1988,13 +1988,14 @@ function qAsk(it, done, stage, mode) {
   let tries = 0, over = false, typed = '';
   const optsHTML = kp ? '' : `<div class="opts c${it.opts.length} ${it.opts.some(o => String(o).length > 14) ? 'long' : ''}">${it.opts.map((o, i) => `<button class="opt txt" data-i="${i}">${o}</button>`).join('')}</div>`;
   stage.innerHTML = `${it.passage ? `<div class="passage">${it.passage}</div>` : ''}
-    <div class="prompt mq">${it.say && HAS_VI() ? `<button class="spk slow" data-vs aria-label="Nghe">🔊</button>` : ''}<div class="qtext">${it.q}</div></div>
+    <div class="prompt mq">${(it.say && HAS_VI()) || it.sayEn ? `<button class="spk slow" data-vs aria-label="Nghe">🔊</button>` : ''}<div class="qtext">${it.q}</div></div>
     ${kp ? `<div class="kpd"><div class="kdisp" id="kd">&nbsp;</div>${it.unit ? `<span class="kunit">${it.unit}</span>` : ''}</div>
       <div class="kpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join('')}${it.dec ? '<button data-d=",">,</button><button data-d="0">0</button><button data-d="del">⌫</button><button data-d="ok" class="kok kwide">✓</button>' : '<button data-d="del">⌫</button><button data-d="0">0</button><button data-d="ok" class="kok">✓</button>'}</div>` : optsHTML}
     <div class="expl" id="expl" hidden></div>
     ${it.hint ? `<div class="tools"><button class="soft small" id="mh">💡 Gợi ý cách làm</button></div>` : ''}`;
-  if ($('[data-vs]', stage)) { $('[data-vs]', stage).onclick = () => sayVi(it.say); }
+  if ($('[data-vs]', stage)) { $('[data-vs]', stage).onclick = () => it.sayEn ? say(it.sayEn, 0.8) : sayVi(it.say); }
   if (it.autoSay && HAS_VI()) setTimeout(() => sayVi(it.say), 250);
+  if (it.autoEn && it.sayEn) setTimeout(() => say(it.sayEn, 0.8), 350);
   let hinted = false;
   if ($('#mh', stage)) $('#mh', stage).onclick = () => { hinted = true; const e = $('#expl', stage); e.hidden = false; e.innerHTML = '💡 ' + it.hint; };
   const showExpl = right => { if (!it.expl) return; const e = $('#expl', stage); e.hidden = false; e.className = 'expl ' + (right ? 'ok' : 'bad'); e.innerHTML = (right ? '✅ ' : '📌 ') + it.expl; };
@@ -3745,7 +3746,7 @@ function startRound({ title, items, show, back, replay, power, onFinish }) {
   next();
 }
 
-/* ---------- Đếm hình (hình vẽ SVG tự sinh) ---------- */
+/* ---------- Đếm hình (dùng chung 2 bản) ---------- */
 const exT = n => n * (n + 1) / 2;
 function fanSVG(n, k, lab) {
   const ax = 150, ay = 22, by = 168, x0 = 18, x1 = 282, H = lab ? 196 : 180;
