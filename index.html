@@ -194,7 +194,7 @@ h2{margin:.3em 0}
 .note.warn{background:#FFE1E1}
 .danger{background:#FFE1E1;color:#B3261E;box-shadow:0 4px 0 #F3B9B5}
 /* toast, overlay, confetti */
-.toast{position:fixed;left:50%;bottom:9%;transform:translate(-50%,0);background:#fff;padding:14px 26px;border-radius:999px;font-size:24px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:50;animation:toast 1.2s forwards;white-space:nowrap;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:9%;transform:translate(-50%,0);background:#fff;padding:14px 26px;border-radius:999px;font-size:24px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:50;animation:toast 1.2s forwards;white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;font-size:clamp(17px,4.6vw,24px);pointer-events:none}
 .toast.ok{color:var(--green-d)}.toast.no{color:var(--pri-d)}
 .overlay{position:fixed;inset:0;background:rgba(43,42,76,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:20px}
 .overlay .box{background:#fff;border-radius:28px;padding:26px;text-align:center;max-width:420px;width:100%}
@@ -309,6 +309,7 @@ h2{margin:.3em 0}
 .trow{font-size:18px;font-weight:800;padding:6px;border-radius:10px;background:#F6F4FF}
 .trow.ok{background:#DFF7E9}.trow.said{outline:2px solid var(--blue)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.qtext svg.fig,.passage svg.fig{display:block;margin:10px auto;width:min(92vw,400px);max-width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -1459,12 +1460,29 @@ s I'll practise swimming.|Mình sẽ tập bơi.
 `;
 
 /* ============================ CORE ============================ */
+/* ---------- bắt lỗi: ghi nhật ký (20 lỗi gần nhất), mời con về trang chủ ---------- */
+const ERR_KEY = 'bvh_nhat_ky_loi', CONTACT_MAIL = 'sondn3105@gmail.com', APP_NAME_SHORT = 'Cú Học Giỏi';
+function logErr(m) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); a.push([new Date().toISOString().slice(0, 16).replace('T', ' '), typeof APP_VERSION !== 'undefined' ? APP_VERSION : '?', String(m).slice(0, 300)]); localStorage.setItem(ERR_KEY, JSON.stringify(a.slice(-20))); } catch (e) { } }
+let errShown = 0;
+function errNotice() {
+  if (errShown++ > 2 || document.querySelector('#errHome')) return;
+  const o = document.createElement('div'); o.className = 'overlay';
+  o.innerHTML = '<div class="box"><div class="emo">🛠️</div><h2>Ối, có chút trục trặc</h2><p>Sao và tiến độ của con vẫn được giữ nguyên.</p><div class="row2"><button class="primary" id="errHome">🏠 Về trang chủ</button></div></div>';
+  document.body.appendChild(o);
+  o.querySelector('#errHome').onclick = () => { o.remove(); try { home(); } catch (x) { location.reload(); } };
+}
+window.addEventListener('error', e => { const m = e.message || ''; if (!m || /^Script error|ResizeObserver/.test(m)) return; logErr(m + (e.lineno ? ' @' + e.lineno : '')); errNotice(); });
+window.addEventListener('unhandledrejection', e => { const r = e.reason; logErr('promise: ' + (r && r.message || r)); });
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if (!p) navigator.storage.persist(); }).catch(() => { }); } catch (e) { }
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const inApp = () => window.IS_APK || (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app');
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const today = () => new Date().toLocaleDateString('sv-SE');
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => ymd(new Date());
 const HOUR = 36e5, DAY = 864e5;
 const INT = [0, 4 * HOUR, 20 * HOUR, 2 * DAY, 4 * DAY, 7 * DAY]; // khoảng ôn lại theo mức nhớ 0..5
 /* ---------- hình khối xoay tự vẽ cho album "Khối xoay" ---------- */
@@ -1560,7 +1578,7 @@ const TOPICS = {}; let ALLW = [];
 Object.values(GRADES).flat().forEach(t => TOPICS[t.id] = t);
 
 /* ---------- state ---------- */
-const APP_VERSION = 'cd-2026.12.15';
+const APP_VERSION = 'cd-2026.12.17';
 const KEY = 'beVuiHocCongDong_v1';
 const DEF = { name: '', stars: 0, starsEver: 0, p: {}, recent: [], days: {}, streak: { last: '', count: 0 }, custom: '', lastBackup: 0, firstUse: 0, dEn: {}, dMa: {}, dVi: {}, balDay: '', power: 0, chests: 0, settings: { rate: 0.8, n: 8, sound: true, easy: false, voice: '', breakMin: 30, goal: 15, rotate: 'soft', grade: 3 } };
 function fresh() { return JSON.parse(JSON.stringify(DEF)); }
@@ -1613,14 +1631,14 @@ const fmtDate = t => t ? new Date(t).toLocaleDateString('vi-VN') : 'chưa có';
 /* ---------- progress ---------- */
 function touchStreak() {
   const t = today(); if (S.streak.last === t) return;
-  const y = new Date(Date.now() - DAY).toLocaleDateString('sv-SE'), y2 = new Date(Date.now() - 2 * DAY).toLocaleDateString('sv-SE');
+  const y = ymd(new Date(Date.now() - DAY)), y2 = ymd(new Date(Date.now() - 2 * DAY));
   /* Ngày nghỉ dự phòng 🧊: nghỉ 1 ngày vẫn giữ chuỗi (giống Streak Freeze của Duolingo) */
   let cont = S.streak.last === y;
   if (!cont && S.streak.last === y2 && (S.freeze || 0) > 0) { S.freeze--; cont = true; S.fz = (S.fz || []).concat(y).slice(-30); setTimeout(() => toast('Đã dùng 1 ngày nghỉ 🧊 để giữ chuỗi!', 'ok'), 600); }
   S.streak.count = cont ? S.streak.count + 1 : 1; S.streak.last = t;
   if (S.streak.count % 7 === 0 && (S.freeze || 0) < 2) { S.freeze = (S.freeze || 0) + 1; setTimeout(() => toast('Học liền ' + S.streak.count + ' ngày! +1 ngày nghỉ 🧊', 'ok'), 1200); }
 }
-function streakNow() { const y = new Date(Date.now() - DAY).toLocaleDateString('sv-SE'), y2 = new Date(Date.now() - 2 * DAY).toLocaleDateString('sv-SE'); return (S.streak.last === today() || S.streak.last === y || (S.streak.last === y2 && (S.freeze || 0) > 0)) ? S.streak.count : 0; }
+function streakNow() { const y = ymd(new Date(Date.now() - DAY)), y2 = ymd(new Date(Date.now() - 2 * DAY)); return (S.streak.last === today() || S.streak.last === y || (S.streak.last === y2 && (S.freeze || 0) > 0)) ? S.streak.count : 0; }
 function mark(id, ok) {
   const p = Object.assign({ b: 0, c: 0, w: 0, t: 0 }, S.p[id]);
   if (ok) { p.b = Math.min(5, p.b + 1); p.c++; } else { p.w++; p.b = Math.max(0, p.b - 1); }
@@ -1914,11 +1932,13 @@ function home() {
     <div class="mission"><div class="mh"><b>🎯 Nhiệm vụ hôm nay</b><small>Mỗi môn ${g} phút · đủ cả 3 môn được +5 ⭐</small></div><div class="mrow">${mis}</div>
       ${S.balDay === today() ? '<div class="okbal">🌈 Hôm nay con đã học đều cả 3 môn. Giỏi quá!</div>' : ''}</div>
     ${nearENHtml()}
+    ${IS_IOS && !inApp() && !S.tipInstall ? `<div class="note warn" id="tipIn" style="display:flex;gap:10px;align-items:center"><span style="flex:1">📌 Để <b>không mất tiến độ</b>, bố mẹ hãy thêm app vào Màn hình chính: bấm <b>Chia sẻ ⬆</b> → <b>Thêm vào MH chính</b>, rồi mở app từ biểu tượng.</span><button class="soft small" id="tipX" aria-label="Đóng">✕</button></div>` : ''}
     <div class="sgrid">${Object.entries(SUBJECTS).map(([k, s]) => `<button class="scard" data-sub="${k}" style="--c:${s.color}">${k === nx && S.balDay !== today() ? '<span class="rib">Nên học tiếp</span>' : ''}<span class="ic">${s.icon}</span><b>${s.name}</b><small>${sub[k]}</small></button>`).join('')}</div>
     <div class="row2"><button class="soft" id="stk">🏆 Bộ sưu tập${canBuy() ? ' <span class="dot">🎁</span>' : ''}</button><button class="soft" id="guide">📘 Hướng dẫn</button>${canFull() ? '<button class="soft" id="fsb">⛶ Toàn màn hình</button>' : ''}<button class="soft" id="setup">📲 Cài đặt & giọng đọc${!voiceOk().en || !voiceOk().vi ? ' <span class="dot">🔇</span>' : ''}</button><button class="soft" id="about">ℹ️ Giới thiệu</button><button class="soft" id="par">👨‍👩‍👦 Góc phụ huynh${needBackup() ? ' <span class="dot">🔔</span>' : ''}</button></div>`);
   $$('[data-sub]').forEach(b => b.onclick = () => enterSubj(b.dataset.sub));
   if (!S.gradeSet && !document.querySelector('.overlay')) askGrade();
   $('#stk').onclick = () => stickers(home); $('#par').onclick = parentGate; $('#buddy').onclick = () => pickBuddy(home); if ($('#fsb')) $('#fsb').onclick = toggleFull;
+  if ($('#tipX')) $('#tipX').onclick = () => { S.tipInstall = 1; save(); $('#tipIn').remove(); };
   $('#guide').onclick = guideEN; $('#about').onclick = aboutApp; $('#setup').onclick = () => setupGuide(home);
   onHome = true; restoreTo(SCR.home || 0); fabKid();
 }
@@ -2032,6 +2052,7 @@ const MA_TOPICS = [
   { id: 'tien', icon: '💵', name: 'Tiền Việt Nam', desc: 'Tính tiền, trả lại tiền thừa', grp: 'Đo lường và hình học' },
   { id: 'loi', icon: '📚', name: 'Toán có lời văn', desc: 'Đọc đề, chọn phép tính, giải bài', grp: 'Giải toán và tư duy' },
   { id: 'tuduy', icon: '🧠', name: 'Tư duy, quy luật', desc: 'Dãy số, hình lặp lại, câu đố logic', grp: 'Giải toán và tư duy' },
+  { id: 'demhinh', icon: '🔺', name: 'Đếm hình', desc: 'Đếm hình tam giác, hình chữ nhật, hình vuông', grp: 'Giải toán và tư duy' },
 ];
 const MA = Object.fromEntries(MA_TOPICS.map(t => [t.id, t]));
 const maLvl = tid => { const b = lv('ma#' + tid); let L = 1 + Math.min(2, Math.floor(b / 2)); if (S.settings.easy) L = Math.min(L, 2); return L; };
@@ -3724,6 +3745,51 @@ function startRound({ title, items, show, back, replay, power, onFinish }) {
   next();
 }
 
+/* ---------- Đếm hình (hình vẽ SVG tự sinh) ---------- */
+const exT = n => n * (n + 1) / 2;
+function fanSVG(n, k, lab) {
+  const ax = 150, ay = 22, by = 168, x0 = 18, x1 = 282, H = lab ? 196 : 180;
+  const xs = Array.from({ length: n + 1 }, (_, i) => x0 + (x1 - x0) * i / n);
+  let s = `<svg viewBox="0 0 300 ${H}" width="300" class="fig" aria-label="Hình"><polygon points="${ax},${ay} ${x0},${by} ${x1},${by}" fill="#FFF7E8" stroke="#2B2A4C" stroke-width="2.5" stroke-linejoin="round"/>`;
+  for (let i = 1; i < n; i++) s += `<line x1="${ax}" y1="${ay}" x2="${xs[i]}" y2="${by}" stroke="#2B2A4C" stroke-width="2"/>`;
+  for (let j = 1; j <= k; j++) { const y = ay + (by - ay) * j / (k + 1), f = (y - ay) / (by - ay); s += `<line x1="${ax + (x0 - ax) * f}" y1="${y}" x2="${ax + (x1 - ax) * f}" y2="${y}" stroke="#2B2A4C" stroke-width="2"/>`; }
+  if (lab) { s += `<text x="${ax}" y="${ay - 7}" text-anchor="middle" font-size="14" font-weight="800">${lab[0]}</text>`; lab.slice(1).forEach((L, i) => { s += `<text x="${xs[i]}" y="${by + 20}" text-anchor="middle" font-size="14" font-weight="800">${L}</text>`; }); }
+  return s + '</svg>';
+}
+function gridSVG(r, c, sq) {
+  const cw = sq ? 46 : 62, ch = sq ? 46 : 38, W = c * cw + 8, H = r * ch + 8;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${Math.min(300, W * 1.3)}" class="fig" aria-label="Hình"><rect x="4" y="4" width="${c * cw}" height="${r * ch}" fill="#E6F3FF" stroke="#2B2A4C" stroke-width="2.5"/>`;
+  for (let i = 1; i < c; i++) s += `<line x1="${4 + i * cw}" y1="4" x2="${4 + i * cw}" y2="${4 + r * ch}" stroke="#2B2A4C" stroke-width="2"/>`;
+  for (let j = 1; j < r; j++) s += `<line x1="4" y1="${4 + j * ch}" x2="${4 + c * cw}" y2="${4 + j * ch}" stroke="#2B2A4C" stroke-width="2"/>`;
+  return s + '</svg>';
+}
+/* --- Chủ đề Toán sinh tự động: Đếm hình --- */
+MA_GEN.demhinh = L => {
+  const pick = L === 1 ? rand(['fan', 'row']) : L === 2 ? rand(['fan1', 'row', 'sq2']) : rand(['fan2', 'rows', 'sq3', 'fan1']);
+  if (pick === 'fan' || pick === 'fan1' || pick === 'fan2') {
+    const k = pick === 'fan' ? 0 : pick === 'fan1' ? 1 : 2, n = k === 0 ? ri(2, 5) : ri(2, 4), ans = (k + 1) * exT(n);
+    const sum = Array.from({ length: n }, (_, i) => i + 1).join(' + ');
+    return mkNum(`Hình dưới đây có bao nhiêu hình tam giác?<br>${fanSVG(n, k)}`, ans, {
+      hint: k ? `Mỗi đường ngang (kể cả cạnh đáy) cho ${sum} = ${exT(n)} hình. Có ${k + 1} đường như vậy.` : `Đánh số từng mảnh. Có ${n} mảnh thì cộng ${sum}.`,
+      expl: k ? `${k + 1} đường (${k} đường ngang và cạnh đáy), mỗi đường ${sum} = ${exT(n)} hình: ${Array(k + 1).fill(exT(n)).join(' + ')} = ${ans} hình.` : `Hình 1 mảnh, ghép 2 mảnh, 3 mảnh…: ${Array.from({ length: n }, (_, i) => n - i).join(' + ')} = ${ans} hình.`,
+    });
+  }
+  if (pick === 'row' || pick === 'rows') {
+    const r = pick === 'rows' ? 2 : 1, c = ri(2, pick === 'rows' ? 3 : 5), ans = exT(r) * exT(c);
+    return mkNum(`Hình dưới đây có bao nhiêu hình chữ nhật?<br>${gridSVG(r, c)}`, ans, {
+      hint: r === 1 ? `Đếm như tam giác chia quạt: ${c} ô thì cộng ${Array.from({ length: c }, (_, i) => i + 1).join(' + ')}.` : `Hàng trên ${exT(c)} hình, hàng dưới ${exT(c)} hình, ghép cả 2 hàng thêm ${exT(c)} hình.`,
+      expl: r === 1 ? `${Array.from({ length: c }, (_, i) => c - i).join(' + ')} = ${ans} hình chữ nhật.` : `${exT(c)} + ${exT(c)} + ${exT(c)} = ${ans} hình chữ nhật.`,
+    });
+  }
+  const [r, c] = pick === 'sq2' ? rand([[2, 2], [2, 3]]) : rand([[3, 3], [2, 4]]);
+  let ans = 0, parts = []; for (let s = 1; s <= Math.min(r, c); s++) { const m = (r - s + 1) * (c - s + 1); ans += m; parts.push(`${m} hình ${s * s} ô`); }
+  return mkNum(`Hình dưới đây có bao nhiêu hình vuông?<br>${gridSVG(r, c, true)}`, ans, {
+    hint: 'Đếm hình vuông 1 ô, rồi hình vuông 4 ô (2 × 2), 9 ô (3 × 3). Ghép 2 ô là hình chữ nhật, không đếm.',
+    expl: `${parts.join(' + ')} = ${ans} hình vuông.`,
+  });
+};
+
+
 /* ===================== THỬ THÁCH SỨC MẠNH =====================
    Mời khi con làm đúng ngay lần đầu từ 80% trở lên, hoặc con tự bấm ⚡ ở trang môn học.
    5 câu nâng cao: Toán (MA_ADV theo lớp), Tiếng Việt (bài lớp trên hoặc chủ đề khó lớp 5), Tiếng Anh (từ lớp trên, xếp câu).
@@ -4087,6 +4153,7 @@ function parentView() {
   <div class="panel"><h3>➕ Thêm từ theo bài trên lớp</h3>
     <p style="font-size:15px">Mỗi dòng một từ: <code>tiếng Anh | nghĩa | emoji (không bắt buộc)</code>. Thêm câu: bắt đầu bằng dấu <code>&gt;</code>.<br>Ví dụ:<br><code>pencil sharpener | gọt bút chì | ✏️</code><br><code>&gt; I have a new pencil sharpener. | Mình có một cái gọt bút chì mới.</code></p>
     <textarea id="custom">${esc(S.custom || '')}</textarea><div class="row2"><button class="primary" id="saveCustom">💾 Lưu danh sách từ</button></div></div>
+  ${(() => { let a = []; try { a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); } catch (e) { } return a.length ? `<div class="panel"><h3>🛠️ Nhật ký lỗi (${a.length})</h3><p class="muted" style="font-size:14px">Các lỗi máy gặp gần đây. Tiến độ của con không bị ảnh hưởng.</p><pre id="errTxt" style="white-space:pre-wrap;font-size:12px;max-height:160px;overflow:auto;background:#F6F7FB;padding:8px;border-radius:10px">${esc(a.map(x => x.join(' | ')).join('\n'))}</pre><div class="row2">${CONTACT_MAIL ? `<button class="soft small" id="errMail">✉️ Gửi cho người phát triển</button>` : ''}<button class="soft small" id="errClr">🧹 Xóa nhật ký</button></div></div>` : ''; })()}
   <div class="panel"><h3>💾 Sao lưu / chuyển máy</h3><p class="muted" style="font-size:14px">Tiến độ được lưu ngay trên máy này. Nên sao lưu khoảng mỗi tháng một lần và lưu file vào iCloud Drive.</p>
     <p style="font-size:15px">Lần sao lưu gần nhất: <b>${fmtDate(S.lastBackup)}</b><br>Bảo vệ dữ liệu khỏi bị xóa khi máy đầy bộ nhớ: <b>${{ yes: '✅ Đã bật', no: '⚠️ Máy chưa cho phép (hãy mở bằng biểu tượng trên màn hình chính)', unsupported: '— Máy không hỗ trợ', unknown: 'đang kiểm tra…' }[persistState]}</b></p>
     <div class="row2"><button class="soft" id="exp">⬇️ Tải file sao lưu</button><button class="soft" id="imp" ${/^https:/.test(SYNC_URL) ? 'hidden' : ''}>⬆️ Nhập file sao lưu</button><input type="file" id="impF" accept=".json" hidden></div>
@@ -4123,6 +4190,8 @@ function parentView() {
   $('#saveCustom').onclick = () => { S.custom = $('#custom').value; save(); rebuildCustom(); toast(`Đã lưu ${TOPICS.my.words.length} từ, ${TOPICS.my.sents.length} câu`, 'ok'); };
   $('#exp').onclick = () => { S.lastBackup = Date.now(); save(); const fn = `sao-luu-cu-hoc-gioi-${today()}.json`; if (window.apkSaveFile) { window.apkSaveFile(fn, JSON.stringify(S)).then(() => toast('Đã tạo file sao lưu. Chọn nơi lưu: Drive, Zalo, Gmail…', 'ok'), () => toast('Chưa lưu được file sao lưu', 'no')); setTimeout(parentView, 300); return; } setTimeout(parentView, 300); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `sao-luu-cu-hoc-gioi-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); };
   $('#imp').onclick = () => $('#impF').click();
+  if ($('#errClr')) $('#errClr').onclick = () => { localStorage.removeItem(ERR_KEY); parentView(); };
+  if ($('#errMail')) $('#errMail').onclick = () => { location.href = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent('Báo lỗi ' + APP_NAME_SHORT + ' ' + APP_VERSION) + '&body=' + encodeURIComponent(($('#errTxt') ? $('#errTxt').textContent : '') + '\n\n' + navigator.userAgent); };
   $('#impF').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || typeof o !== 'object' || Array.isArray(o) || !o.p || typeof o.p !== 'object' || r.result.length > 3e6) throw 0; if (typeof o.name !== 'string') o.name = ''; o.name = o.name.replace(/[<>`"]/g, '').slice(0, 30); if (typeof o.custom !== 'string') o.custom = ''; if (typeof o.buddy !== 'string' || o.buddy.length > 8) delete o.buddy; delete o.updSkip; delete o.updAt; delete o.seenBuild; o.parentPw = S.parentPw; delete o._ps; localStorage.setItem(KEY, JSON.stringify(o)); S = load(); rebuildCustom(); toast('Đã nhập dữ liệu', 'ok'); parentView(); } catch (x) { toast('File không hợp lệ', 'no'); } }; r.readAsText(f); };
   $('#reset').onclick = () => { if (confirm('Xóa toàn bộ tiến độ học, sao và nhãn dán của con? (Cài đặt và danh sách từ bố mẹ thêm vẫn được giữ)')) { const keep = { settings: S.settings, custom: S.custom, name: S.name, parentPw: S.parentPw }; S = Object.assign(fresh(), keep); save(); parentView(); } };
 }
@@ -4437,7 +4506,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !wind
     if (!hadSW) return;
     if (onHome) location.reload(); else needReload = true;
   });
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => { }));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update(); let last = Date.now(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - last > 3600e3) { last = Date.now(); r.update().catch(() => { }); } }); }).catch(() => { }));
 }
 </script>
 </body>
