@@ -1589,7 +1589,7 @@ const TOPICS = {}; let ALLW = [];
 Object.values(GRADES).flat().forEach(t => TOPICS[t.id] = t);
 
 /* ---------- state ---------- */
-const APP_VERSION = 'cd-2026.12.26';
+const APP_VERSION = 'cd-2026.12.26b';
 const KEY = 'beVuiHocCongDong_v1';
 const DEF = { name: '', stars: 0, starsEver: 0, p: {}, recent: [], days: {}, streak: { last: '', count: 0 }, custom: '', lastBackup: 0, firstUse: 0, dEn: {}, dMa: {}, dVi: {}, balDay: '', power: 0, chests: 0, settings: { rate: 0.8, n: 8, sound: true, easy: false, voice: '', breakMin: 30, goal: 15, rotate: 'soft', grade: 3 } };
 function fresh() { return JSON.parse(JSON.stringify(DEF)); }
@@ -1949,12 +1949,14 @@ function home() {
       ${S.balDay === today() ? '<div class="okbal">🌈 Hôm nay con đã học đều cả 3 môn. Giỏi quá!</div>' : ''}</div>
     ${nearENHtml()}
     ${IS_IOS && !inApp() && !S.tipInstall ? `<div class="note warn" id="tipIn" style="display:flex;gap:10px;align-items:center"><span style="flex:1">📌 Để <b>không mất tiến độ</b>, bố mẹ hãy thêm app vào Màn hình chính: bấm <b>Chia sẻ ⬆</b> → <b>Thêm vào MH chính</b>, rồi mở app từ biểu tượng.</span><button class="soft small" id="tipX" aria-label="Đóng">✕</button></div>` : ''}
+    ${OLD_HOST && !S.moveTip ? `<div class="note warn" id="mvIn" style="display:flex;gap:10px;align-items:center"><span style="flex:1">🏠 App sắp chuyển sang địa chỉ mới <b>dangngocson.com/bevuihoc</b>. Tiến độ ở địa chỉ cũ không tự đi theo: bố mẹ vào <b>Góc phụ huynh → 🔗 Liên kết chuyển tiến độ</b>, lưu liên kết lại rồi mở ở địa chỉ mới.</span><button class="soft small" id="mvX" aria-label="Đóng">✕</button></div>` : ''}
     <div class="sgrid">${Object.entries(SUBJECTS).map(([k, s]) => `<button class="scard" data-sub="${k}" style="--c:${s.color}">${k === nx && S.balDay !== today() ? '<span class="rib">Nên học tiếp</span>' : ''}<span class="ic">${s.icon}</span><b>${s.name}</b><small>${sub[k]}</small></button>`).join('')}</div>
     <div class="row2"><button class="soft" id="stk">🏆 Bộ sưu tập${canBuy() ? ' <span class="dot">🎁</span>' : ''}</button><button class="soft" id="guide">📘 Hướng dẫn</button>${canFull() ? '<button class="soft" id="fsb">⛶ Toàn màn hình</button>' : ''}<button class="soft" id="setup">📲 Cài đặt & giọng đọc${!voiceOk().en || !voiceOk().vi ? ' <span class="dot">🔇</span>' : ''}</button><button class="soft" id="about">ℹ️ Giới thiệu</button><button class="soft" id="par">👨‍👩‍👦 Góc phụ huynh${needBackup() ? ' <span class="dot">🔔</span>' : ''}</button></div>`);
   $$('[data-sub]').forEach(b => b.onclick = () => enterSubj(b.dataset.sub));
-  if (!S.gradeSet && !document.querySelector('.overlay')) askGrade();
+  if (!S.gradeSet && !document.querySelector('.overlay') && !/^#chuyen=/.test(location.hash)) askGrade();
   $('#stk').onclick = () => stickers(home); $('#par').onclick = parentGate; $('#buddy').onclick = () => pickBuddy(home); if ($('#fsb')) $('#fsb').onclick = toggleFull;
   if ($('#tipX')) $('#tipX').onclick = () => { S.tipInstall = 1; save(); $('#tipIn').remove(); };
+  if ($('#mvX')) $('#mvX').onclick = () => { S.moveTip = 1; save(); $('#mvIn').remove(); };
   $('#guide').onclick = guideEN; $('#about').onclick = aboutApp; $('#setup').onclick = () => setupGuide(home);
   onHome = true; restoreTo(SCR.home || 0); fabKid();
 }
@@ -4127,6 +4129,17 @@ function forgotPw() {
     else { toast('Chưa đúng', 'no'); forgotPw(); }
   };
 }
+/* Nhập dữ liệu sao lưu (file hoặc liên kết chuyển tiến độ). Trả về true nếu thành công. */
+function applyBackup(text) {
+  try {
+    const o = JSON.parse(text);
+    if (!o || typeof o !== 'object' || Array.isArray(o) || !o.p || typeof o.p !== 'object' || text.length > 3e6) throw 0;
+    if (typeof o.name !== 'string') o.name = ''; o.name = o.name.replace(/[<>`"]/g, '').slice(0, 30);
+    if (typeof o.custom !== 'string') o.custom = ''; if (typeof o.buddy !== 'string' || o.buddy.length > 8) delete o.buddy;
+    delete o.updSkip; delete o.updAt; delete o.seenBuild; o.parentPw = S.parentPw; delete o._ps;
+    localStorage.setItem(KEY, JSON.stringify(o)); S = load(); rebuildCustom(); return true;
+  } catch (x) { return false; }
+}
 function parentView() {
   const st = S.settings, mins = s => Math.round((s || 0) / 60);
   const week = Object.entries(S.days).filter(([d]) => Date.now() - new Date(d).getTime() < 7 * DAY).reduce((x, [, v]) => x + v, 0);
@@ -4174,6 +4187,7 @@ function parentView() {
   <div class="panel"><h3>💾 Sao lưu / chuyển máy</h3><p class="muted" style="font-size:14px">Tiến độ được lưu ngay trên máy này. Nên sao lưu khoảng mỗi tháng một lần và lưu file vào iCloud Drive.</p>
     <p style="font-size:15px">Lần sao lưu gần nhất: <b>${fmtDate(S.lastBackup)}</b><br>Bảo vệ dữ liệu khỏi bị xóa khi máy đầy bộ nhớ: <b>${{ yes: '✅ Đã bật', no: '⚠️ Máy chưa cho phép (hãy mở bằng biểu tượng trên màn hình chính)', unsupported: '— Máy không hỗ trợ', unknown: 'đang kiểm tra…' }[persistState]}</b></p>
     <div class="row2"><button class="soft" id="exp">⬇️ Tải file sao lưu</button><button class="soft" id="imp" ${/^https:/.test(SYNC_URL) ? 'hidden' : ''}>⬆️ Nhập file sao lưu</button><input type="file" id="impF" accept=".json" hidden></div>
+    <div class="row2"><button class="soft" id="lnk">🔗 Liên kết chuyển tiến độ</button></div><p class="muted" style="font-size:14px">Mở liên kết này trên máy khác (hoặc ở địa chỉ mới của app) để mang theo sao, nhãn dán và tiến độ của con.</p>
     <div class="row2"><button class="soft danger" id="reset">🗑️ Xóa tiến độ học (giữ cài đặt)</button></div>${/^https:/.test(SYNC_URL) ? '<p class="muted" style="font-size:14px">☁️ Tiến độ đang tự đồng bộ giữa các máy qua Google Sheets, không cần nhập file sao lưu. Lưu ý: nút xóa chỉ xóa trên máy này, các máy khác sẽ đồng bộ lại tiến độ.</p>' : ''}</div>
   <div class="panel"><h3>💡 Gợi ý cho bố mẹ</h3><ul class="tips">
     <li>Mỗi ngày 10–15 phút đều đặn tốt hơn học dồn 1 giờ cuối tuần.</li>
@@ -4209,7 +4223,8 @@ function parentView() {
   $('#imp').onclick = () => $('#impF').click();
   if ($('#errClr')) $('#errClr').onclick = () => { localStorage.removeItem(ERR_KEY); parentView(); };
   if ($('#errMail')) $('#errMail').onclick = () => { location.href = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent('Báo lỗi ' + APP_NAME_SHORT + ' ' + APP_VERSION) + '&body=' + encodeURIComponent(($('#errTxt') ? $('#errTxt').textContent : '') + '\n\n' + navigator.userAgent); };
-  $('#impF').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || typeof o !== 'object' || Array.isArray(o) || !o.p || typeof o.p !== 'object' || r.result.length > 3e6) throw 0; if (typeof o.name !== 'string') o.name = ''; o.name = o.name.replace(/[<>`"]/g, '').slice(0, 30); if (typeof o.custom !== 'string') o.custom = ''; if (typeof o.buddy !== 'string' || o.buddy.length > 8) delete o.buddy; delete o.updSkip; delete o.updAt; delete o.seenBuild; o.parentPw = S.parentPw; delete o._ps; localStorage.setItem(KEY, JSON.stringify(o)); S = load(); rebuildCustom(); toast('Đã nhập dữ liệu', 'ok'); parentView(); } catch (x) { toast('File không hợp lệ', 'no'); } }; r.readAsText(f); };
+  $('#impF').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { if (applyBackup(r.result)) { toast('Đã nhập dữ liệu', 'ok'); parentView(); } else toast('File không hợp lệ', 'no'); }; r.readAsText(f); };
+  if ($('#lnk')) $('#lnk').onclick = moveLink;
   $('#reset').onclick = () => { if (confirm('Xóa toàn bộ tiến độ học, sao và nhãn dán của con? (Cài đặt và danh sách từ bố mẹ thêm vẫn được giữ)')) { const keep = { settings: S.settings, custom: S.custom, name: S.name, parentPw: S.parentPw }; S = Object.assign(fresh(), keep); save(); parentView(); } };
 }
 
@@ -4451,6 +4466,40 @@ const BreakTimer = (() => {
   return {};
 })();
 
+/* ---------- Chuyển tiến độ bằng liên kết (sang máy khác hoặc địa chỉ mới dangngocson.com/bevuihoc) ---------- */
+const NEW_HOME = 'https://dangngocson.com/bevuihoc/';
+const OLD_HOST = location.host === 'future-edu-vn.github.io';
+const b64u = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+async function zip(str, inflate) {
+  const CS = inflate ? window.DecompressionStream : window.CompressionStream; if (!CS) return null;
+  const st = new Blob([str]).stream().pipeThrough(new CS('deflate-raw')); return new Uint8Array(await new Response(st).arrayBuffer());
+}
+async function moveLink() {
+  const data = Object.assign({}, S); delete data.parentPw; delete data._ps; delete data.updSkip; delete data.updAt; delete data.seenBuild; delete data.moveTip;
+  const json = JSON.stringify(data), z = await zip(json).catch(() => null);
+  const tok = z ? 'z' + b64u(z) : 'j' + b64u(new TextEncoder().encode(json));
+  const base = OLD_HOST || window.IS_APK || !/^https?:$/.test(location.protocol) ? NEW_HOME : location.origin + location.pathname;
+  const url = base + '#chuyen=' + tok;
+  let done = false;
+  if (navigator.share) { try { await navigator.share({ title: 'Tiến độ ' + APP_NAME_SHORT, text: 'Mở liên kết này để nhận tiến độ học của con', url }); done = true; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  if (!done) { try { await navigator.clipboard.writeText(url); toast('Đã sao chép liên kết. Dán vào Zalo hoặc Ghi chú để lưu lại', 'ok'); } catch (e) { prompt('Sao chép liên kết này:', url); } }
+}
+async function receiveLink() {
+  const m = location.hash.match(/^#chuyen=([zj])([A-Za-z0-9_-]+)$/); if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  let json = null;
+  try { const u = unb64u(m[2]); if (m[1] === 'z') { const r = await zip(u, true); json = r ? new TextDecoder().decode(r) : null; } else json = new TextDecoder().decode(u); } catch (e) { json = null; }
+  if (!json) { toast('Liên kết chuyển tiến độ không đọc được', 'no'); home(); return; }
+  let o; try { o = JSON.parse(json); } catch (e) { toast('Liên kết chuyển tiến độ không đọc được', 'no'); home(); return; }
+  const has = Object.keys(S.p || {}).length > 0;
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  ov.innerHTML = `<div class="box"><div class="emo">🎒</div><h2>Nhận tiến độ của con?</h2><p>${esc(o.name || 'Con')}: <b>${+o.stars || 0} ⭐</b>, ${Object.keys(o.p || {}).length} mục đã học.</p>${has ? '<p class="muted">Tiến độ đang có trên máy này sẽ được thay bằng tiến độ mới.</p>' : ''}<div class="row2"><button class="primary" id="mvOk">Nhận</button><button class="soft" id="mvNo">Không</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#mvNo').onclick = () => { ov.remove(); home(); };
+  ov.querySelector('#mvOk').onclick = () => { ov.remove(); if (applyBackup(json)) { S.gradeSet = S.gradeSet || 3; save(); toast('Đã nhận tiến độ', 'ok'); home(); } else toast('Liên kết chuyển tiến độ không hợp lệ', 'no'); };
+}
+setTimeout(receiveLink, 400);
 /* ---------- Bản APK: báo bản mới và "Có gì mới" ---------- */
 const UPD_API = 'https://api.github.com/repos/future-edu-vn/bevuihoc/releases/latest';
 const APKI = window.APK_INFO || null;               /* do prepare-web.js chèn khi đóng gói APK */
