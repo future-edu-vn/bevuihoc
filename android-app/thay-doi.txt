@@ -1,6 +1,5 @@
 # Ghi những điểm mới của bản sắp phát hành, mỗi dòng bắt đầu bằng dấu "-".
 # Khi tệp này thay đổi trên nhánh main, máy build sẽ đăng bản mới lên Releases
 # và ứng dụng APK trên máy người dùng sẽ báo "Có bản mới" kèm các dòng dưới đây.
-- Toán lớp 3 có thêm chủ đề Đếm hình: tam giác, hình chữ nhật, hình vuông, hình vẽ mới mỗi lần.
-- Khi gặp lỗi, ứng dụng mời con về trang chủ và giữ nguyên tiến độ; bố mẹ xem và gửi nhật ký lỗi trong Góc phụ huynh.
-- Thông báo ngắn không còn bị tràn màn hình điện thoại; mở ứng dụng nhanh hơn.
+- Giao diện mới dễ đọc hơn: màu nút đậm và rõ chữ, phông chữ tròn Nunito hiển thị đẹp tiếng Việt trên mọi máy.
+- Nút bấm và biểu tượng rõ ràng, dễ chạm hơn cho các con.

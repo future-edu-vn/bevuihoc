@@ -16,7 +16,10 @@
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
 <style>
-:root{--bg:#FFF7E8;--ink:#2B2A4C;--muted:#7A7896;--card:#fff;--pri:#FF7A59;--pri-d:#D9563A;--blue:#3DA5FF;--blue-d:#1F7FD1;--green:#2FBF71;--green-d:#1E9455;--yel:#FFC83D;--pur:#8C7BFF;--pur-d:#6A58E0;--pink:#FF6FA8;--r:22px;--sh:0 6px 0 rgba(43,42,76,.12)}
+@font-face{font-family:"Nunito";font-style:normal;font-display:swap;font-weight:200 1000;src:url(fonts/nunito-vietnamese.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Nunito";font-style:normal;font-display:swap;font-weight:200 1000;src:url(fonts/nunito-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito";font-style:normal;font-display:swap;font-weight:200 1000;src:url(fonts/nunito-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#FFF7E8;--ink:#2B2A4C;--muted:#69678A;--card:#fff;--pri:#C8501C;--pri-d:#9A3A12;--blue:#1A73D9;--blue-d:#12569F;--green:#218750;--green-d:#176238;--yel:#FFC83D;--pur:#6C54F0;--pur-d:#4E39C7;--pink:#D02670;--r:22px;--sh:0 6px 0 rgba(43,42,76,.12)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Quicksand","Segoe UI Rounded","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 body{min-height:var(--vh,100vh);-webkit-user-select:none;user-select:none}
@@ -27,7 +30,7 @@ h2{margin:.3em 0}
 .muted{color:var(--muted)}
 /* top bar */
 .top{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:sticky;top:0;z-index:10;background:var(--bg,#FFF8EE);padding:8px 0}
-#fabk{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:#FF7A59;color:#fff;font-size:28px;box-shadow:0 6px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s}
+#fabk{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:#C8501C;color:#fff;font-size:28px;box-shadow:0 6px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s}
 #fabk.show{opacity:1;pointer-events:auto}
 .top h1{flex:1;font-size:clamp(19px,4vw,28px);margin:0;text-align:center;line-height:1.2}
 .btn-back{width:54px;height:54px;border-radius:16px;background:#fff;box-shadow:var(--sh);font-size:24px;flex:none}
@@ -56,7 +59,7 @@ h2{margin:.3em 0}
 .gcard{border-radius:26px;padding:22px 12px;color:#fff;text-align:center;font-weight:900;font-size:28px;box-shadow:0 7px 0 rgba(0,0,0,.18)}
 .gcard .ic{font-size:54px;display:block}
 .gcard small{display:block;font-size:15px;font-weight:700;opacity:.92}
-.g1{background:#F06BA8}.g2{background:#2FBF71}.g3{background:#FF8A5B}.g4{background:#3DA5FF}.g5{background:#8C7BFF}.gmy{background:#FFB020}
+.g1{background:#D02670}.g2{background:#218750}.g3{background:#C8501C}.g4{background:#1A73D9}.g5{background:#6C54F0}.gmy{background:#A86400}
 /* topic grid */
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .tcard{background:#fff;border-radius:22px;padding:16px 12px;box-shadow:var(--sh);text-align:center}
@@ -72,7 +75,7 @@ h2{margin:.3em 0}
 .thead .ic{font-size:60px}
 .thead .vi{font-size:24px;font-weight:900}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.game{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:var(--sh);text-align:left;border-left:10px solid var(--c,#FF7A59)}
+.game{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:var(--sh);text-align:left;border-left:10px solid var(--c,#C8501C)}
 .game .ic{font-size:40px}
 .game b{display:block;font-size:19px}
 .game span{font-size:14px;color:var(--muted)}
@@ -154,10 +157,10 @@ h2{margin:.3em 0}
 .near ul{margin:6px 0 0;padding-left:20px;line-height:1.6}
 .guide h2{font-size:20px;margin:16px 0 6px}.guide ol,.guide ul{line-height:1.7;padding-left:22px}
 .stimg{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle}
-.st .sn{font-size:12px;font-weight:800;color:var(--ink);line-height:1.1;text-align:center}
+.st .sn{font-size:13px;font-weight:800;color:var(--ink);line-height:1.1;text-align:center}
 .st:not(.has) .sn{opacity:.35}
 .st:not(.has) .se{filter:brightness(0);opacity:.15}
-.st .sr{font-size:12px;font-weight:800;color:var(--muted)}
+.st .sr{font-size:13px;font-weight:800;color:var(--muted)}
 .st .sp{font-size:14px;font-weight:900;background:#F1EEFF;border-radius:999px;padding:2px 10px;color:var(--muted)}
 .st .sp.ok{background:var(--green);color:#fff}
 .st.has.r-l{background:linear-gradient(160deg,#FFF6D6,#FFE08A);box-shadow:0 0 0 3px #FFE7A3,0 6px 0 rgba(0,0,0,.1)}
@@ -216,7 +219,7 @@ h2{margin:.3em 0}
 .kbd{display:inline-block;padding:0 7px;border:2px solid #E9E4F7;border-radius:8px;background:#fff;font-weight:800}
 .kbdhint{display:none;text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 @media (hover:hover) and (pointer:fine){.kbdhint{display:block}.opts{counter-reset:o}.opts .opt{position:relative}.opts .opt::before{counter-increment:o;content:counter(o);position:absolute;top:8px;left:10px;font-size:13px;font-weight:800;color:var(--muted);border:2px solid #E9E4F7;border-radius:8px;padding:0 6px;line-height:20px}}
-@media (max-width:520px){.grade-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gcard{font-size:20px;padding:16px 4px;border-radius:20px}.gcard .ic{font-size:40px}.gcard small{font-size:12px}}
+@media (max-width:520px){.grade-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gcard{font-size:20px;padding:16px 4px;border-radius:20px}.gcard .ic{font-size:40px}.gcard small{font-size:13px}}
 /* ===== Ba môn: trang chủ, nhiệm vụ, bàn phím số, Toán, Tiếng Việt ===== */
 .mission{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:var(--sh);margin:12px 0}
 .mission .mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -292,6 +295,8 @@ h2{margin:.3em 0}
 .gtabs{display:flex;gap:8px;margin:4px 0 12px}
 .gtabs button{flex:1;height:48px;border-radius:14px;background:#fff;box-shadow:var(--sh);font-size:18px;font-weight:900;color:var(--muted)}
 .gtabs button.on{background:var(--pri);color:#fff}
+.gtabs button{white-space:nowrap;padding:0 4px}
+@media (max-width:520px){.gtabs{gap:6px}.gtabs button{font-size:16px}}
 .kunit{font-size:24px;font-weight:900;color:var(--muted)}
 .kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:0 auto 12px}
 .kpad button{height:64px;border-radius:16px;background:#fff;box-shadow:var(--sh);font-size:30px;font-weight:900}
@@ -310,6 +315,12 @@ h2{margin:.3em 0}
 .trow.ok{background:#DFF7E9}.trow.said{outline:2px solid var(--blue)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .qtext svg.fig,.passage svg.fig{display:block;margin:10px auto;width:min(92vw,400px);max-width:100%;height:auto}
+:focus-visible{outline:3px solid #1A73D9;outline-offset:3px;border-radius:12px}
+button:focus:not(:focus-visible){outline:none}
+.small{min-height:44px}
+.ic-svg{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.primary{box-shadow:0 6px 0 var(--pri-d),inset 0 2px 0 rgba(255,255,255,.22)}
+.cta{box-shadow:0 6px 0 var(--green-d),inset 0 2px 0 rgba(255,255,255,.22)}
 </style>
 </head>
 <body>
@@ -1525,9 +1536,9 @@ const CUBE_ART = {
 /* ---- Bộ sưu tập: các album, mỗi album 10 nhãn dán, 4 độ hiếm ---- */
 const RARITY = {
   c: { name: 'Thường', price: 10, color: '#CFC8F5' },
-  r: { name: 'Hiếm', price: 25, color: '#3DA5FF' },
-  e: { name: 'Siêu hiếm', price: 60, color: '#8C7BFF' },
-  l: { name: 'Huyền thoại', price: 120, color: '#FFB020' },
+  r: { name: 'Hiếm', price: 25, color: '#1A73D9' },
+  e: { name: 'Siêu hiếm', price: 60, color: '#6C54F0' },
+  l: { name: 'Huyền thoại', price: 120, color: '#A86400' },
 };
 const PRICE_STEP = 1; // mỗi nhãn dán đã có làm giá tăng thêm 1 sao
 const ALBUMS = [
@@ -1578,7 +1589,7 @@ const TOPICS = {}; let ALLW = [];
 Object.values(GRADES).flat().forEach(t => TOPICS[t.id] = t);
 
 /* ---------- state ---------- */
-const APP_VERSION = 'cd-2026.12.17b';
+const APP_VERSION = 'cd-2026.12.26';
 const KEY = 'beVuiHocCongDong_v1';
 const DEF = { name: '', stars: 0, starsEver: 0, p: {}, recent: [], days: {}, streak: { last: '', count: 0 }, custom: '', lastBackup: 0, firstUse: 0, dEn: {}, dMa: {}, dVi: {}, balDay: '', power: 0, chests: 0, settings: { rate: 0.8, n: 8, sound: true, easy: false, voice: '', breakMin: 30, goal: 15, rotate: 'soft', grade: 3 } };
 function fresh() { return JSON.parse(JSON.stringify(DEF)); }
@@ -1743,7 +1754,12 @@ function flagFix(s) {
   if (!NO_FLAGS) return s;
   return s.replace(/([\u{1F1E6}-\u{1F1FF}])([\u{1F1E6}-\u{1F1FF}])/gu, (m, a, b) => `<span class="flagtxt">${String.fromCharCode(a.codePointAt(0) - 0x1F1E6 + 65, b.codePointAt(0) - 0x1F1E6 + 65).replace('GB', 'UK')}</span>`);
 }
-const speakBtns = () => `<button class="spk" data-spk="n" aria-label="Nghe">🔊</button><button class="spk slow" data-spk="s" aria-label="Nghe chậm">🐢</button>`;
+const IC = {
+  back: '<svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>',
+  up: '<svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>',
+  spk: '<svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z" fill="currentColor"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></svg>',
+};
+const speakBtns = () => `<button class="spk" data-spk="n" aria-label="Nghe">${IC.spk}</button><button class="spk slow" data-spk="s" aria-label="Nghe chậm">🐢</button>`;
 function bindSpeak(root, text, base, lang) { $$('[data-spk]', root).forEach(b => b.onclick = () => say(text, b.dataset.spk === 's' ? (lang ? 0.6 : 0.5) : (base || (lang ? 0 : S.settings.rate)), lang)); }
 let viewId = 0, playStart = Date.now(), breakShown = false;
 /* nhớ vị trí cuộn từng trang, Quay lại về đúng chỗ cũ; nút vuốt lùi của điện thoại cũng quay lại */
@@ -1753,7 +1769,7 @@ const restoreTo = y => { window.scrollTo(0, y); requestAnimationFrame(() => wind
 window.addEventListener('popstate', () => { const b = document.getElementById('backBtn'); if (b && b.style.visibility !== 'hidden') b.click(); else if (!onHome) home(); });
 function fabKid() {
   let f = document.getElementById('fabk');
-  if (!f) { f = document.createElement('button'); f.id = 'fabk'; f.setAttribute('aria-label', 'Lên đầu trang'); f.textContent = '⬆'; f.onclick = () => window.scrollTo({top: 0, behavior: 'smooth'}); document.body.appendChild(f); }
+  if (!f) { f = document.createElement('button'); f.id = 'fabk'; f.setAttribute('aria-label', 'Lên đầu trang'); f.innerHTML = IC.up; f.onclick = () => window.scrollTo({top: 0, behavior: 'smooth'}); document.body.appendChild(f); }
   f.classList.toggle('show', window.scrollY > 400);
 }
 window.addEventListener('scroll', fabKid, {passive: true});
@@ -1761,7 +1777,7 @@ function view(title, body, back) {
   saveScroll(); const key = title, same = key === curKey; curKey = key;
   if (!backNav && !same) { try { history.pushState({k: 1}, ''); pushed++; } catch (e) {} }
   viewId++; onHome = false; stopSay(); $$('.overlay').forEach(o => o.remove());
-  app.innerHTML = `<header class="top"><button class="btn-back" id="backBtn" aria-label="Quay lại" ${back ? '' : 'style="visibility:hidden"'}>⬅</button><h1>${title}</h1><div class="star-count">⭐ <b id="starNum">${S.stars}</b></div></header>${body}`;
+  app.innerHTML = `<header class="top"><button class="btn-back" id="backBtn" aria-label="Quay lại" ${back ? '' : 'style="visibility:hidden"'}>${IC.back}</button><h1>${title}</h1><div class="star-count">⭐ <b id="starNum">${S.stars}</b></div></header>${body}`;
   if (typeof back === 'function') $('#backBtn').onclick = () => { backNav = true; try { back(); } finally { backNav = false; } };
   restoreTo(backNav ? (SCR[key] || 0) : 0); fabKid();
   $$('[data-setup]').forEach(b => b.onclick = () => setupGuide(key === 'Góc phụ huynh' ? parentView : /Tiếng Việt/.test(key) ? viHub : home));
@@ -1834,7 +1850,7 @@ function duelKid() {
     const w = rand(use), listenQ = Math.random() < .5;
     const opts = shuffle([w, ...distract(w, 3)]);
     const owlOk = Math.random() < .6, owlT = 4 + Math.random() * 5;
-    box.innerHTML = `<div class="soft" style="padding:12px 16px"><div style="display:flex;gap:10px;align-items:center;font-size:20px">🧒 ${hp(me, '#2FBF71')} <b>${me}</b></div><div style="display:flex;gap:10px;align-items:center;font-size:20px;margin-top:8px">🦉 ${hp(owl, '#FF7A59')} <b>${owl}</b></div></div>
+    box.innerHTML = `<div class="soft" style="padding:12px 16px"><div style="display:flex;gap:10px;align-items:center;font-size:20px">🧒 ${hp(me, '#218750')} <b>${me}</b></div><div style="display:flex;gap:10px;align-items:center;font-size:20px;margin-top:8px">🦉 ${hp(owl, '#C8501C')} <b>${owl}</b></div></div>
       <div class="prompt" style="margin-top:12px"><p class="inst">Câu ${k}/${N} · <span id="clk">${LIM}</span> giây</p>${listenQ ? `<button class="primary" id="pl" style="font-size:28px">🔊 Nghe</button><p class="inst">Nghe và chạm vào hình đúng</p>` : `<div class="big-pic">${picHTML(w)}</div><p class="inst">Hình này tiếng Anh là gì?</p>`}</div>
       <div class="opts c4">${opts.map((o, i) => listenQ ? `<button class="opt" data-i="${i}"><div>${picHTML(o)}</div><div class="lbl"></div></button>` : `<button class="opt txt" data-i="${i}">${esc(o.en)}</button>`).join('')}</div><p class="inst" id="msg" style="min-height:1.6em"></p>`;
     if (listenQ) { $('#pl').onclick = () => say(w.en); setTimeout(() => say(w.en), 300); }
@@ -1873,9 +1889,9 @@ function printKid(t) {
 let SUBJ = null;
 const SD = { en: 'dEn', ma: 'dMa', vi: 'dVi' };
 const SUBJECTS = {
-  en: { name: 'Tiếng Anh', icon: '🔤', color: '#FF7A59', hub: () => enHub() },
-  ma: { name: 'Toán', icon: '🔢', color: '#3DA5FF', hub: () => maHub() },
-  vi: { name: 'Tiếng Việt', icon: '📝', color: '#2FBF71', hub: () => viHub() },
+  en: { name: 'Tiếng Anh', icon: '🔤', color: '#C8501C', hub: () => enHub() },
+  ma: { name: 'Toán', icon: '🔢', color: '#1A73D9', hub: () => maHub() },
+  vi: { name: 'Tiếng Việt', icon: '📝', color: '#218750', hub: () => viHub() },
 };
 const goalMin = () => +S.settings.goal || 15;
 const subjMin = (k, d) => Math.floor(((S[SD[k]] || {})[d || today()] || 0) / 60);
@@ -1988,7 +2004,7 @@ function qAsk(it, done, stage, mode) {
   let tries = 0, over = false, typed = '';
   const optsHTML = kp ? '' : `<div class="opts c${it.opts.length} ${it.opts.some(o => String(o).length > 14) ? 'long' : ''}">${it.opts.map((o, i) => `<button class="opt txt" data-i="${i}">${o}</button>`).join('')}</div>`;
   stage.innerHTML = `${it.passage ? `<div class="passage">${it.passage}</div>` : ''}
-    <div class="prompt mq">${(it.say && HAS_VI()) || it.sayEn ? `<button class="spk slow" data-vs aria-label="Nghe">🔊</button>` : ''}<div class="qtext">${it.q}</div></div>
+    <div class="prompt mq">${(it.say && HAS_VI()) || it.sayEn ? `<button class="spk slow" data-vs aria-label="Nghe">${IC.spk}</button>` : ''}<div class="qtext">${it.q}</div></div>
     ${kp ? `<div class="kpd"><div class="kdisp" id="kd">&nbsp;</div>${it.unit ? `<span class="kunit">${it.unit}</span>` : ''}</div>
       <div class="kpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join('')}${it.dec ? '<button data-d=",">,</button><button data-d="0">0</button><button data-d="del">⌫</button><button data-d="ok" class="kok kwide">✓</button>' : '<button data-d="del">⌫</button><button data-d="0">0</button><button data-d="ok" class="kok">✓</button>'}</div>` : optsHTML}
     <div class="expl" id="expl" hidden></div>
@@ -2209,13 +2225,13 @@ const HANG = ['đơn vị', 'chục', 'trăm', 'nghìn', 'chục nghìn', 'trăm
 function angleSVG(deg) {
   const r = 70, cx = 20, cy = 95, a = deg * Math.PI / 180, x2 = cx + r * Math.cos(a), y2 = cy - r * Math.sin(a), arc = 22;
   const ax = cx + arc * Math.cos(a), ay = cy - arc * Math.sin(a);
-  const mark = deg === 90 ? `<path d="M${cx + 14} ${cy} L${cx + 14} ${cy - 14} L${cx} ${cy - 14}" fill="none" stroke="#FF7A59" stroke-width="2"/>` : `<path d="M${cx + arc} ${cy} A${arc} ${arc} 0 ${deg > 180 ? 1 : 0} 0 ${ax} ${ay}" fill="none" stroke="#FF7A59" stroke-width="2.5"/>`;
+  const mark = deg === 90 ? `<path d="M${cx + 14} ${cy} L${cx + 14} ${cy - 14} L${cx} ${cy - 14}" fill="none" stroke="#C8501C" stroke-width="2"/>` : `<path d="M${cx + arc} ${cy} A${arc} ${arc} 0 ${deg > 180 ? 1 : 0} 0 ${ax} ${ay}" fill="none" stroke="#C8501C" stroke-width="2.5"/>`;
   const left = deg > 90 ? 80 : 0;
   return `<svg viewBox="${-left} 0 ${190 + left} 110" width="${Math.min(300, 190 + left)}" aria-label="Góc"><line x1="${cx}" y1="${cy}" x2="${cx + r + 30}" y2="${cy}" stroke="#2B2A4C" stroke-width="4" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#2B2A4C" stroke-width="4" stroke-linecap="round"/>${mark}<circle cx="${cx}" cy="${cy}" r="4" fill="#2B2A4C"/></svg>`;
 }
 function barSVG(labels, vals) {
   const W = 300, H = 170, max = Math.max(...vals), bw = 44;
-  const bars = vals.map((v, i) => { const h = v / max * 110, x = 40 + i * 64; return `<rect x="${x}" y="${130 - h}" width="${bw}" height="${h}" rx="4" fill="${['#3DA5FF', '#FF7A59', '#2FBF71', '#8C7BFF'][i % 4]}"/><text x="${x + bw / 2}" y="${124 - h}" text-anchor="middle" font-size="13" font-weight="800">${v}</text><text x="${x + bw / 2}" y="150" text-anchor="middle" font-size="13" font-weight="700">${labels[i]}</text>`; }).join('');
+  const bars = vals.map((v, i) => { const h = v / max * 110, x = 40 + i * 64; return `<rect x="${x}" y="${130 - h}" width="${bw}" height="${h}" rx="4" fill="${['#1A73D9', '#C8501C', '#218750', '#6C54F0'][i % 4]}"/><text x="${x + bw / 2}" y="${124 - h}" text-anchor="middle" font-size="13" font-weight="800">${v}</text><text x="${x + bw / 2}" y="150" text-anchor="middle" font-size="13" font-weight="700">${labels[i]}</text>`; }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" aria-label="Biểu đồ cột"><line x1="30" y1="130" x2="${W - 6}" y2="130" stroke="#9a96b8" stroke-width="2"/>${bars}</svg>`;
 }
 function partSVG(k, n) {
@@ -2576,11 +2592,11 @@ function clockSVG(h, m) {
   const hand = (ang, len, w, c) => { const r = (ang - 90) * Math.PI / 180; return `<line x1="60" y1="60" x2="${60 + len * Math.cos(r)}" y2="${60 + len * Math.sin(r)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
   const nums = Array.from({ length: 12 }, (_, i) => { const r = ((i + 1) * 30 - 90) * Math.PI / 180; return `<text x="${60 + 44 * Math.cos(r)}" y="${60 + 44 * Math.sin(r) + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#2B2A4C">${i + 1}</text>`; }).join('');
   const ticks = Array.from({ length: 60 }, (_, i) => { const r = (i * 6 - 90) * Math.PI / 180, l = i % 5 ? 53 : 50; return `<line x1="${60 + l * Math.cos(r)}" y1="${60 + l * Math.sin(r)}" x2="${60 + 56 * Math.cos(r)}" y2="${60 + 56 * Math.sin(r)}" stroke="#9a96b8" stroke-width="${i % 5 ? 1 : 2}"/>`; }).join('');
-  return `<svg viewBox="0 0 120 120" width="190" height="190" aria-label="Đồng hồ"><circle cx="60" cy="60" r="58" fill="#fff" stroke="#3DA5FF" stroke-width="4"/>${ticks}${nums}${hand(ha, 28, 5, '#2B2A4C')}${hand(ma, 42, 3, '#FF7A59')}<circle cx="60" cy="60" r="3.5" fill="#2B2A4C"/></svg>`;
+  return `<svg viewBox="0 0 120 120" width="190" height="190" aria-label="Đồng hồ"><circle cx="60" cy="60" r="58" fill="#fff" stroke="#1A73D9" stroke-width="4"/>${ticks}${nums}${hand(ha, 28, 5, '#2B2A4C')}${hand(ma, 42, 3, '#C8501C')}<circle cx="60" cy="60" r="3.5" fill="#2B2A4C"/></svg>`;
 }
 function rectSVG(a, b) {
   const W = 220, s = Math.min(W / a, 110 / b), w = a * s, h = b * s;
-  return `<svg viewBox="0 0 ${w + 100} ${h + 50}" width="${Math.min(320, w + 100)}" aria-label="Hình"><rect x="35" y="12" width="${w}" height="${h}" fill="#E6F3FF" stroke="#3DA5FF" stroke-width="3" rx="2"/><text x="${35 + w / 2}" y="${h + 36}" text-anchor="middle" font-size="15" font-weight="800" fill="#2B2A4C">${a} cm</text><text x="${w + 42}" y="${12 + h / 2 + 5}" font-size="15" font-weight="800" fill="#2B2A4C">${b} cm</text></svg>`;
+  return `<svg viewBox="0 0 ${w + 100} ${h + 50}" width="${Math.min(320, w + 100)}" aria-label="Hình"><rect x="35" y="12" width="${w}" height="${h}" fill="#E6F3FF" stroke="#1A73D9" stroke-width="3" rx="2"/><text x="${35 + w / 2}" y="${h + 36}" text-anchor="middle" font-size="15" font-weight="800" fill="#2B2A4C">${a} cm</text><text x="${w + 42}" y="${12 + h / 2 + 5}" font-size="15" font-weight="800" fill="#2B2A4C">${b} cm</text></svg>`;
 }
 /* chọn phép tính trong bảng nhân/chia: ưu tiên phép chưa thuộc, đến hạn ôn, bảng nhỏ trước */
 function pickFacts(kind, n, onlyDue) {
@@ -2613,7 +2629,7 @@ function maHub(g) {
     ${subjBar('ma')}
     ${gradeTabs(g, 'mgt')}
     ${due ? `<button class="cta" id="mrev">⭐ Ôn bảng nhân, chia<small>${due} phép tính đến hạn ôn</small></button>` : ''}
-    <div class="row2"><button class="primary" id="mmix" style="background:#3DA5FF;box-shadow:0 6px 0 #1F7FD1">🎯 Thử thách lớp ${g}</button><button class="primary" id="marc" style="background:#FF6FA8;box-shadow:0 6px 0 #D94F86">🎪 Trò chơi vui</button>${g === 3 ? '<button class="soft" id="mtab">📋 Bảng cửu chương</button>' : ''}<button class="soft" id="mpow">⚡ Câu hỏi nâng cao</button></div>
+    <div class="row2"><button class="primary" id="mmix" style="background:#1A73D9;box-shadow:0 6px 0 #12569F">🎯 Thử thách lớp ${g}</button><button class="primary" id="marc" style="background:#D02670;box-shadow:0 6px 0 #9E1A54">🎪 Trò chơi vui</button>${g === 3 ? '<button class="soft" id="mtab">📋 Bảng cửu chương</button>' : ''}<button class="soft" id="mpow">⚡ Câu hỏi nâng cao</button></div>
     ${groups.map(gr => `<div class="sec-title">${gr}</div><div class="tgrid">${TS.filter(t => t.grp === gr).map(t => { const pct = maPct(t.id); return `<button class="tcard" data-m="${t.id}"><div class="ic">${t.icon}</div><div class="vi">${t.name}</div><div class="en">${t.desc}</div><div class="pb"><i style="width:${pct}%"></i></div><div class="pbl">${t.facts ? factLearned(t.facts) + '/80 phép tính' : 'Mức ' + maLvl(t.id) + '/3'} ${pct >= 100 ? '🏅' : ''}</div></button>`; }).join('')}</div>`).join('')}`, home);
   $$('#mgt [data-g]').forEach(b => b.onclick = () => maHub(+b.dataset.g));
   $$('[data-m]').forEach(b => b.onclick = () => maTopic(b.dataset.m));
@@ -2627,11 +2643,11 @@ function maTopic(tid) {
   SUBJ = 'ma';
   const t = MA[tid], back = () => maTopic(tid);
   const games = [
-    { k: 'mc', icon: '🎯', name: 'Luyện tập', desc: 'Đọc đề, chọn đáp án đúng', c: '#3DA5FF' },
-    { k: 'kp', icon: '⌨️', name: 'Tự tính', desc: 'Tự bấm đáp số trên bàn phím', c: '#8C7BFF' },
+    { k: 'mc', icon: '🎯', name: 'Luyện tập', desc: 'Đọc đề, chọn đáp án đúng', c: '#1A73D9' },
+    { k: 'kp', icon: '⌨️', name: 'Tự tính', desc: 'Tự bấm đáp số trên bàn phím', c: '#6C54F0' },
   ];
-  games.push({ k: 'arc', icon: '🎪', name: 'Trò chơi vui', desc: 'Câu cá, bắn bóng bay, đập chuột chũi, đua xe', c: '#FF6FA8' });
-  if (t.facts) games.push({ k: 'tab', icon: '📋', name: 'Xem bảng ' + (t.facts === 'x' ? 'nhân' : 'chia'), desc: 'Đọc to từng bảng để thuộc', c: '#2FBF71' });
+  games.push({ k: 'arc', icon: '🎪', name: 'Trò chơi vui', desc: 'Câu cá, bắn bóng bay, đập chuột chũi, đua xe', c: '#D02670' });
+  if (t.facts) games.push({ k: 'tab', icon: '📋', name: 'Xem bảng ' + (t.facts === 'x' ? 'nhân' : 'chia'), desc: 'Đọc to từng bảng để thuộc', c: '#218750' });
   view(`Toán ${t.g} · ${t.name}`, `
     <div class="thead"><div class="ic">${t.icon}</div><div><div class="vi">${t.name}</div><div class="muted">${t.desc} · ${t.facts ? factLearned(t.facts) + '/80 phép tính đã thuộc' : 'đang ở mức ' + maLvl(tid) + '/3'}</div></div></div>
     <div class="games">${games.map((g, i) => `<button class="game" style="--c:${g.c}" data-k="${g.k}"><span class="ic">${g.icon}</span><span><b>${g.name}</b><span>${g.desc}</span></span><span class="num">${i + 1}</span></button>`).join('')}</div>
@@ -3328,7 +3344,7 @@ function viQuestion(i, mode) {
   }
   if (i.k === 'mc') {
     const opts = shuffle([i.ans, ...shuffle(i.wrong).slice(0, Math.max(1, k - 1))]);
-    return Object.assign(base, { q: esc(i.q), ans: i.ans, opts: opts.map(String), say: i.q.replace(/__/g, ''), expl: `Đáp án đúng: <b>${esc(i.ans)}</b>`, passage: i.pas ? `<b>📖 ${esc(i.pas.title)}</b><button class="spk slow pspk" data-pas aria-label="Nghe đọc bài">🔊</button><p>${esc(i.pas.text)}</p>` : '' });
+    return Object.assign(base, { q: esc(i.q), ans: i.ans, opts: opts.map(String), say: i.q.replace(/__/g, ''), expl: `Đáp án đúng: <b>${esc(i.ans)}</b>`, passage: i.pas ? `<b>📖 ${esc(i.pas.title)}</b><button class="spk slow pspk" data-pas aria-label="Nghe đọc bài">${IC.spk}</button><p>${esc(i.pas.text)}</p>` : '' });
   }
   return null;
 }
@@ -3347,7 +3363,7 @@ function viHub(g) {
     ${gradeTabs(g, 'vgt')}
     ${!HAS_VI() ? `<div class="note">🔇 Máy chưa có giọng đọc tiếng Việt nên không nghe được câu hỏi. Con vẫn học được bình thường. <button class="soft small" data-setup>📲 Xem cách cài</button></div>` : ''}
     ${due ? `<button class="cta" id="vrev">⭐ Ôn tập Tiếng Việt<small>${due} câu đến hạn ôn</small></button>` : ''}
-    <div class="row2"><button class="primary" id="vmix" style="background:#2FBF71;box-shadow:0 6px 0 #1E9455">🎯 Thử thách lớp ${g}</button><button class="primary" id="varc" style="background:#FF6FA8;box-shadow:0 6px 0 #D94F86">🎪 Trò chơi vui</button><button class="soft" id="vpow">⚡ Câu hỏi nâng cao</button></div>
+    <div class="row2"><button class="primary" id="vmix" style="background:#218750;box-shadow:0 6px 0 #176238">🎯 Thử thách lớp ${g}</button><button class="primary" id="varc" style="background:#D02670;box-shadow:0 6px 0 #9E1A54">🎪 Trò chơi vui</button><button class="soft" id="vpow">⚡ Câu hỏi nâng cao</button></div>
     ${groups.map(gr => `<div class="sec-title">${gr}</div><div class="tgrid">${TS.filter(t => t.grp === gr).map(t => { const pct = viPct(t); return `<button class="tcard" data-v="${t.id}"><div class="ic">${t.icon}</div><div class="vi">${esc(t.name)}</div><div class="en">${esc(t.desc)}</div><div class="pb"><i style="width:${pct}%"></i></div><div class="pbl">${viLearned(t)}/${t.items.length} câu ${pct >= 100 ? '🏅' : ''}</div></button>`; }).join('')}</div>`).join('')}`, home);
   $$('#vgt [data-g]').forEach(b => b.onclick = () => viHub(+b.dataset.g));
   $$('[data-v]').forEach(b => b.onclick = () => viTopic(b.dataset.v));
@@ -3363,9 +3379,9 @@ function viPick(items, n) {
 function viTopic(tid) {
   SUBJ = 'vi';
   const t = VI[tid], back = () => viTopic(tid);
-  const games = [{ k: 'mc', icon: '🎯', name: t.type === 'sent' ? 'Xếp câu' : t.type === 'read' ? 'Đọc và trả lời' : 'Luyện tập', desc: t.desc, c: '#2FBF71' }];
-  if (t.type !== 'read' && t.type !== 'sent') games.push({ k: 'arc', icon: '🎪', name: 'Trò chơi vui', desc: 'Câu cá, bắn bóng bay, đập chuột chũi, đua xe', c: '#FF6FA8' });
-  if (t.type === 'fill' && t.grp === 'Chính tả' && HAS_VI()) games.push({ k: 'listen', icon: '👂', name: 'Nghe và chọn chữ đúng', desc: 'Nghe đọc rồi chọn cách viết đúng chính tả', c: '#3DA5FF' });
+  const games = [{ k: 'mc', icon: '🎯', name: t.type === 'sent' ? 'Xếp câu' : t.type === 'read' ? 'Đọc và trả lời' : 'Luyện tập', desc: t.desc, c: '#218750' }];
+  if (t.type !== 'read' && t.type !== 'sent') games.push({ k: 'arc', icon: '🎪', name: 'Trò chơi vui', desc: 'Câu cá, bắn bóng bay, đập chuột chũi, đua xe', c: '#D02670' });
+  if (t.type === 'fill' && t.grp === 'Chính tả' && HAS_VI()) games.push({ k: 'listen', icon: '👂', name: 'Nghe và chọn chữ đúng', desc: 'Nghe đọc rồi chọn cách viết đúng chính tả', c: '#1A73D9' });
   const sample = t.items.slice(0, 8).map(i => i.k === 'fill' ? fillWith(i.text, i.ch[0]) : i.k === 'cls' ? i.w : i.k === 'syn' ? `${i.a} – ${i.b}` : i.k === 'sent' ? i.text : null).filter(Boolean);
   view(`Tiếng Việt ${t.g} · ${esc(t.name)}`, `
     <div class="thead"><div class="ic">${t.icon}</div><div><div class="vi">${esc(t.name)}</div><div class="muted">${esc(t.desc)} · ${viLearned(t)}/${t.items.length} câu đã thuộc</div></div></div>
@@ -3404,14 +3420,14 @@ function gradeView(g) {
 }
 
 const GAMES = [
-  { k: 'learn', icon: '📖', name: 'Làm quen từ mới', desc: 'Xem hình, nghe đọc, đọc theo', c: '#FF7A59' },
-  { k: 'listen', icon: '👂', name: 'Nghe và chọn hình', desc: 'Nghe từ rồi chạm vào hình đúng', c: '#3DA5FF' },
-  { k: 'pic', icon: '🖼️', name: 'Nhìn hình chọn từ', desc: 'Nhìn hình, chọn từ tiếng Anh', c: '#2FBF71' },
-  { k: 'memory', icon: '🃏', name: 'Lật thẻ trí nhớ', desc: 'Tìm cặp hình và chữ', c: '#FF6FA8' },
-  { k: 'spell', icon: '🔤', name: 'Ghép chữ', desc: 'Xếp chữ cái thành từ', c: '#8C7BFF' },
-  { k: 'sent', icon: '🧩', name: 'Xếp câu', desc: 'Sắp xếp từ thành câu đúng', c: '#FFB020' },
-  { k: 'speak', icon: '🎤', name: 'Nói theo', desc: 'Nghe mẫu rồi nói lại, máy chấm', c: '#0FA3B1' },
-  { k: 'arc', icon: '🎪', name: 'Trò chơi vui', desc: 'Câu cá, bắn bóng bay, đập chuột chũi, đua xe', c: '#FF6FA8' },
+  { k: 'learn', icon: '📖', name: 'Làm quen từ mới', desc: 'Xem hình, nghe đọc, đọc theo', c: '#C8501C' },
+  { k: 'listen', icon: '👂', name: 'Nghe và chọn hình', desc: 'Nghe từ rồi chạm vào hình đúng', c: '#1A73D9' },
+  { k: 'pic', icon: '🖼️', name: 'Nhìn hình chọn từ', desc: 'Nhìn hình, chọn từ tiếng Anh', c: '#218750' },
+  { k: 'memory', icon: '🃏', name: 'Lật thẻ trí nhớ', desc: 'Tìm cặp hình và chữ', c: '#D02670' },
+  { k: 'spell', icon: '🔤', name: 'Ghép chữ', desc: 'Xếp chữ cái thành từ', c: '#6C54F0' },
+  { k: 'sent', icon: '🧩', name: 'Xếp câu', desc: 'Sắp xếp từ thành câu đúng', c: '#A86400' },
+  { k: 'speak', icon: '🎤', name: 'Nói theo', desc: 'Nghe mẫu rồi nói lại, máy chấm', c: '#0A7C86' },
+  { k: 'arc', icon: '🎪', name: 'Trò chơi vui', desc: 'Câu cá, bắn bóng bay, đập chuột chũi, đua xe', c: '#D02670' },
   { k: 'mix', icon: '🎯', name: 'Thử thách tổng hợp', desc: 'Trộn các trò để kiểm tra', c: '#2B2A4C' },
 ];
 const canSpell = w => /^[A-Za-z' -]+$/.test(w.en) && w.en.replace(/[^A-Za-z]/g, '').length <= 12;
@@ -3562,10 +3578,10 @@ function review() {
    Mỗi trò là một hàm show(it, done, stage) cắm thẳng vào startRound, nên sao, tiến độ, ôn tập, thử thách sức mạnh giữ nguyên.
    Câu có đáp án quá dài (câu văn) tự quay về dạng chọn đáp án thường. */
 const ARC = [
-  { k: 'fish', icon: '🎣', name: 'Câu cá', desc: 'Chạm vào chú cá mang đáp án đúng', c: '#3DA5FF' },
-  { k: 'balloon', icon: '🎈', name: 'Bắn bóng bay', desc: 'Chạm quả bóng có đáp án đúng trước khi bay mất', c: '#FF6FA8' },
+  { k: 'fish', icon: '🎣', name: 'Câu cá', desc: 'Chạm vào chú cá mang đáp án đúng', c: '#1A73D9' },
+  { k: 'balloon', icon: '🎈', name: 'Bắn bóng bay', desc: 'Chạm quả bóng có đáp án đúng trước khi bay mất', c: '#D02670' },
   { k: 'mole', icon: '🐹', name: 'Đập chuột chũi', desc: 'Chuột nào giơ đáp án đúng thì đập ngay', c: '#B07A4A' },
-  { k: 'race', icon: '🏎️', name: 'Đua xe', desc: 'Lái xe vào làn có đáp án đúng', c: '#2FBF71' },
+  { k: 'race', icon: '🏎️', name: 'Đua xe', desc: 'Lái xe vào làn có đáp án đúng', c: '#218750' },
 ];
 const plain = h => String(h).replace(/<sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '$1/$2').replace(/<[^>]+>/g, '').replace(/&nbsp;| /g, ' ').trim();
 /* Chuẩn hóa câu hỏi của 3 môn về {q, ans, opts, expl, en} */
@@ -3589,7 +3605,7 @@ function arcPlay(kind, a, done, stage) {
   const opts = a.opts.slice(0, kind === 'race' ? 3 : 4);
   if (!opts.map(String).includes(String(a.ans))) opts[opts.length - 1] = a.ans;
   const buddy = buddyEmoji();
-  stage.innerHTML = `<div class="arq">${a.say && HAS_VI() ? '<button class="spk slow" data-vs aria-label="Nghe">🔊</button>' : ''}<span class="arb">${buddy}</span><div class="qtext">${a.q}</div></div>
+  stage.innerHTML = `<div class="arq">${a.say && HAS_VI() ? '<button class="spk slow" data-vs aria-label="Nghe">' + IC.spk + '</button>' : ''}<span class="arb">${buddy}</span><div class="qtext">${a.q}</div></div>
     <div class="arf ${kind}" id="arf"></div><div class="expl" id="expl" hidden></div>`;
   if ($('[data-vs]', stage)) $('[data-vs]', stage).onclick = () => sayVi(a.say);
   if (a.en) setTimeout(() => say(a.en), 300);
@@ -3612,7 +3628,7 @@ function arcPlay(kind, a, done, stage) {
   /* ---- từng trò ---- */
   let step;
   if (kind === 'fish') {
-    const C = ['#FF7A59', '#3DA5FF', '#2FBF71', '#8C7BFF'];
+    const C = ['#C8501C', '#1A73D9', '#218750', '#6C54F0'];
     const fs = opts.map((v, i) => { const el = mk('fish', v); el.style.setProperty('--fc', C[i % 4]); const dir = i % 2 ? -1 : 1; if (dir < 0) el.classList.add('left'); return { el, v, dir, x: Math.random() * 0.8, sp: 0.07 + Math.random() * 0.05, row: i }; });
     shuffle(fs.map((f, i) => i)).forEach((r, i) => fs[i].row = r);
     fs.forEach(f => f.el.onclick = () => pick(f.el, f.v));
@@ -3622,7 +3638,7 @@ function arcPlay(kind, a, done, stage) {
       f.el.style.transform = `translate(${f.x * W()}px, ${y * H() - 34 + wob}px)`;
     });
   } else if (kind === 'balloon') {
-    const C = ['#FF5C7A', '#FFB020', '#3DA5FF', '#2FBF71'];
+    const C = ['#FF5C7A', '#A86400', '#1A73D9', '#218750'];
     const cols = shuffle(opts.map((_, i) => i));
     const bs = opts.map((v, i) => { const el = mk('balloon', v); el.style.setProperty('--bc', C[i % 4]); return { el, v, col: cols[i], y: 0.45 + i * 0.14, sp: 0.06 + Math.random() * 0.03 }; });
     bs.forEach(b => b.el.onclick = () => { if (over) return; if (!isAns(b.v)) { b.el.classList.add('pop'); setTimeout(() => { b.y = 1.15; b.el.classList.remove('pop'); }, 350); } pick(b.el, b.v); });
@@ -4052,7 +4068,7 @@ function stickers(back, tab) {
       const opened = ALBUMS.filter(albumOpen).length;
       S.stars -= pr; owned().push(st.id); save();
       const nowOpen = ALBUMS.filter(albumOpen), newAlb = nowOpen.length > opened ? nowOpen[nowOpen.length - 1] : null;
-      o.innerHTML = `<div class="box"><div class="emo reveal r-${st.r}" style="--rc:${R.color}">${st.e}</div><h2>Tuyệt vời!</h2><p>Con nhận được nhãn dán <b style="color:${R.color === '#CFC8F5' ? '#6A58E0' : R.color}">${R.name}</b>!</p>
+      o.innerHTML = `<div class="box"><div class="emo reveal r-${st.r}" style="--rc:${R.color}">${st.e}</div><h2>Tuyệt vời!</h2><p>Con nhận được nhãn dán <b style="color:${R.color === '#CFC8F5' ? '#4E39C7' : R.color}">${R.name}</b>!</p>
         ${newAlb ? `<div class="new-sticker"><div class="emo">${newAlb.icon}</div><b>Mở khóa album mới: ${newAlb.name}!</b></div>` : ''}
         <button class="primary" id="ok">Tuyệt quá! ✓</button></div>`;
       confetti(); sfx.win();
@@ -4154,7 +4170,7 @@ function parentView() {
   <div class="panel"><h3>➕ Thêm từ theo bài trên lớp</h3>
     <p style="font-size:15px">Mỗi dòng một từ: <code>tiếng Anh | nghĩa | emoji (không bắt buộc)</code>. Thêm câu: bắt đầu bằng dấu <code>&gt;</code>.<br>Ví dụ:<br><code>pencil sharpener | gọt bút chì | ✏️</code><br><code>&gt; I have a new pencil sharpener. | Mình có một cái gọt bút chì mới.</code></p>
     <textarea id="custom">${esc(S.custom || '')}</textarea><div class="row2"><button class="primary" id="saveCustom">💾 Lưu danh sách từ</button></div></div>
-  ${(() => { let a = []; try { a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); } catch (e) { } return a.length ? `<div class="panel"><h3>🛠️ Nhật ký lỗi (${a.length})</h3><p class="muted" style="font-size:14px">Các lỗi máy gặp gần đây. Tiến độ của con không bị ảnh hưởng.</p><pre id="errTxt" style="white-space:pre-wrap;font-size:12px;max-height:160px;overflow:auto;background:#F6F7FB;padding:8px;border-radius:10px">${esc(a.map(x => x.join(' | ')).join('\n'))}</pre><div class="row2">${CONTACT_MAIL ? `<button class="soft small" id="errMail">✉️ Gửi cho người phát triển</button>` : ''}<button class="soft small" id="errClr">🧹 Xóa nhật ký</button></div></div>` : ''; })()}
+  ${(() => { let a = []; try { a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); } catch (e) { } return a.length ? `<div class="panel"><h3>🛠️ Nhật ký lỗi (${a.length})</h3><p class="muted" style="font-size:14px">Các lỗi máy gặp gần đây. Tiến độ của con không bị ảnh hưởng.</p><pre id="errTxt" style="white-space:pre-wrap;font-size:13px;max-height:160px;overflow:auto;background:#F6F7FB;padding:8px;border-radius:10px">${esc(a.map(x => x.join(' | ')).join('\n'))}</pre><div class="row2">${CONTACT_MAIL ? `<button class="soft small" id="errMail">✉️ Gửi cho người phát triển</button>` : ''}<button class="soft small" id="errClr">🧹 Xóa nhật ký</button></div></div>` : ''; })()}
   <div class="panel"><h3>💾 Sao lưu / chuyển máy</h3><p class="muted" style="font-size:14px">Tiến độ được lưu ngay trên máy này. Nên sao lưu khoảng mỗi tháng một lần và lưu file vào iCloud Drive.</p>
     <p style="font-size:15px">Lần sao lưu gần nhất: <b>${fmtDate(S.lastBackup)}</b><br>Bảo vệ dữ liệu khỏi bị xóa khi máy đầy bộ nhớ: <b>${{ yes: '✅ Đã bật', no: '⚠️ Máy chưa cho phép (hãy mở bằng biểu tượng trên màn hình chính)', unsupported: '— Máy không hỗ trợ', unknown: 'đang kiểm tra…' }[persistState]}</b></p>
     <div class="row2"><button class="soft" id="exp">⬇️ Tải file sao lưu</button><button class="soft" id="imp" ${/^https:/.test(SYNC_URL) ? 'hidden' : ''}>⬆️ Nhập file sao lưu</button><input type="file" id="impF" accept=".json" hidden></div>
@@ -4234,7 +4250,7 @@ document.addEventListener('keydown', e => {
   const BW = 1100, BH = 800;
   const fit = () => {
     let z = 1;
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches) z = Math.round(Math.max(.62, Math.min(1.4, innerWidth / BW, innerHeight / BH)) * 100) / 100;
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) z = Math.round(Math.max(.8, Math.min(1.4, innerWidth / BW, innerHeight / BH)) * 100) / 100;
     document.body.style.zoom = z === 1 ? '' : String(z);
     document.documentElement.style.setProperty('--vh', (innerHeight / z) + 'px');
   };
@@ -4280,7 +4296,7 @@ function setupGuide(back) {
   const k = devKind(), v = voiceOk(), inst = isStandalone();
   const NAME = { ios: 'iPhone / iPad', android: 'điện thoại / máy tính bảng Android', apk: 'ứng dụng Android (APK)', mac: 'máy Mac', pc: 'máy tính Windows' }[k];
   const tab = (id, label) => `<button data-sk="${id}" class="${id === k || (k === 'apk' && id === 'android') ? 'on' : ''}">${label}</button>`;
-  const okb = b => b ? '<b style="color:#1E9455">✅ Đã có</b>' : '<b style="color:#D64545">⚠️ Chưa có</b>';
+  const okb = b => b ? '<b style="color:#176238">✅ Đã có</b>' : '<b style="color:#D64545">⚠️ Chưa có</b>';
   const INSTALL = {
     ios: `<ol><li>Mở trang <b>${WEB_URL}</b> bằng <b>Safari</b> (không dùng Zalo hay Facebook để mở).</li>
       <li>Bấm nút <b>Chia sẻ</b> <span class="kbd">⬆️</span> ở thanh dưới (iPad: góc trên bên phải).</li>

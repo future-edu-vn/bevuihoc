@@ -9,6 +9,7 @@ const CHANNEL = process.env.CHANNEL === 'play' ? 'play' : 'apk';
 fs.rmSync(www, { recursive: true, force: true }); fs.mkdirSync(www, { recursive: true });
 for (const f of ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(root, f), path.join(www, f));
 if (fs.existsSync(path.join(root, 'hinh'))) fs.cpSync(path.join(root, 'hinh'), path.join(www, 'hinh'), { recursive: true });
+if (fs.existsSync(path.join(root, 'fonts'))) fs.cpSync(path.join(root, 'fonts'), path.join(www, 'fonts'), { recursive: true });
 fs.copyFileSync(path.join(__dirname, 'tts-shim.js'), path.join(www, 'tts-shim.js'));
 const notes = fs.readFileSync(path.join(__dirname, 'thay-doi.txt'), 'utf8').split('\n')
   .map(l => l.trim()).filter(l => l.startsWith('-')).map(l => l.replace(/^-\s*/, '').replace(/[<>`]/g, '')).slice(0, 8);
