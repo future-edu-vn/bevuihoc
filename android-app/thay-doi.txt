@@ -1,5 +1,5 @@
 # Ghi những điểm mới của bản sắp phát hành, mỗi dòng bắt đầu bằng dấu "-".
 # Khi tệp này thay đổi trên nhánh main, máy build sẽ đăng bản mới lên Releases
 # và ứng dụng APK trên máy người dùng sẽ báo "Có bản mới" kèm các dòng dưới đây.
-- Giao diện mới dễ đọc hơn: màu nút đậm và rõ chữ, phông chữ tròn Nunito hiển thị đẹp tiếng Việt trên mọi máy.
-- Nút bấm và biểu tượng rõ ràng, dễ chạm hơn cho các con.
+- Thêm nút Phố Ứng Dụng: bố mẹ xem các ứng dụng miễn phí khác cùng người làm (có câu hỏi dành cho bố mẹ trước khi mở).
+- Góc phụ huynh có Liên kết chuyển tiến độ để mang tiến độ của con sang máy khác.
