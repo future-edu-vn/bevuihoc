@@ -7,8 +7,8 @@ Trong app cũng có trang này: **Trang chủ → 📲 Cài đặt & giọng đ�
 | Thiết bị | Cách cài |
 |---|---|
 | **Android (khuyên dùng APK)** | Mở [trang tải APK](https://github.com/future-edu-vn/bevuihoc/releases/latest) → tải tệp `CuHocGioi-….apk` → mở tệp → **Cài đặt**. Nếu máy hỏi, cho phép *cài ứng dụng không rõ nguồn gốc* từ trình duyệt hoặc trình quản lý tệp. Nếu Android cảnh báo “không an toàn”, bấm **Vẫn cài đặt** (do app không tải từ CH Play) |
-| **Android (dùng web)** | Mở https://future-edu-vn.github.io/bevuihoc/ bằng **Chrome** → menu **⋮** → **Thêm vào màn hình chính** |
-| **iPhone / iPad** | Mở https://future-edu-vn.github.io/bevuihoc/ bằng **Safari** → nút **Chia sẻ ⬆️** → **Thêm vào Màn hình chính** |
+| **Android (dùng web)** | Mở https://dangngocson.com/bevuihoc/ bằng **Chrome** → menu **⋮** → **Thêm vào màn hình chính** |
+| **iPhone / iPad** | Mở https://dangngocson.com/bevuihoc/ bằng **Safari** → nút **Chia sẻ ⬆️** → **Thêm vào Màn hình chính** |
 | **Máy tính** | Mở link web bằng **Chrome** hoặc **Edge** → biểu tượng **Cài đặt ứng dụng ⊕** cuối thanh địa chỉ |
 
 Mở link từ Zalo hoặc Facebook mà bị lỗi: bấm **⋯ → Mở bằng trình duyệt**.

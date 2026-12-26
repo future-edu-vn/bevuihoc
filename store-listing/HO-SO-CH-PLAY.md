@@ -19,8 +19,8 @@ Tệp tải lên: `CuHocGioi-1.0.x.aab` ở mục [Releases](https://github.com/
 | Danh mục | Giáo dục (Education) | |
 | Thẻ | Giáo dục, Toán học, Ngôn ngữ, Trẻ em | chọn tối đa 5 |
 | Email liên hệ | sondn3105@gmail.com | bắt buộc |
-| Trang web | https://future-edu-vn.github.io/bevuihoc/ | |
-| Chính sách quyền riêng tư | https://future-edu-vn.github.io/bevuihoc/chinh-sach-rieng-tu.html | bắt buộc |
+| Trang web | https://dangngocson.com/bevuihoc/ | |
+| Chính sách quyền riêng tư | https://dangngocson.com/bevuihoc/chinh-sach-rieng-tu.html | bắt buộc |
 
 ### Mô tả đầy đủ (dán nguyên văn)
 
@@ -67,7 +67,7 @@ Cú Học Giỏi giúp các con tiểu học ôn luyện Toán, Tiếng Việt v
 ## B. Nội dung ứng dụng (Policy → App content)
 
 ### B1. Chính sách quyền riêng tư
-Dán: `https://future-edu-vn.github.io/bevuihoc/chinh-sach-rieng-tu.html`
+Dán: `https://dangngocson.com/bevuihoc/chinh-sach-rieng-tu.html`
 
 ### B2. Quyền truy cập ứng dụng (App access)
 - Chọn: **Mọi chức năng đều dùng được mà không cần quyền truy cập đặc biệt** (All functionality is available without special access).

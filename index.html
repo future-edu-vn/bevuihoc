@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://dangngocson.com; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#FFF7E8">
@@ -1589,7 +1589,7 @@ const TOPICS = {}; let ALLW = [];
 Object.values(GRADES).flat().forEach(t => TOPICS[t.id] = t);
 
 /* ---------- state ---------- */
-const APP_VERSION = 'cd-2026.12.26b';
+const APP_VERSION = 'cd-2026.12.26c';
 const KEY = 'beVuiHocCongDong_v1';
 const DEF = { name: '', stars: 0, starsEver: 0, p: {}, recent: [], days: {}, streak: { last: '', count: 0 }, custom: '', lastBackup: 0, firstUse: 0, dEn: {}, dMa: {}, dVi: {}, balDay: '', power: 0, chests: 0, settings: { rate: 0.8, n: 8, sound: true, easy: false, voice: '', breakMin: 30, goal: 15, rotate: 'soft', grade: 3 } };
 function fresh() { return JSON.parse(JSON.stringify(DEF)); }
@@ -1949,14 +1949,12 @@ function home() {
       ${S.balDay === today() ? '<div class="okbal">🌈 Hôm nay con đã học đều cả 3 môn. Giỏi quá!</div>' : ''}</div>
     ${nearENHtml()}
     ${IS_IOS && !inApp() && !S.tipInstall ? `<div class="note warn" id="tipIn" style="display:flex;gap:10px;align-items:center"><span style="flex:1">📌 Để <b>không mất tiến độ</b>, bố mẹ hãy thêm app vào Màn hình chính: bấm <b>Chia sẻ ⬆</b> → <b>Thêm vào MH chính</b>, rồi mở app từ biểu tượng.</span><button class="soft small" id="tipX" aria-label="Đóng">✕</button></div>` : ''}
-    ${OLD_HOST && !S.moveTip ? `<div class="note warn" id="mvIn" style="display:flex;gap:10px;align-items:center"><span style="flex:1">🏠 App sắp chuyển sang địa chỉ mới <b>dangngocson.com/bevuihoc</b>. Tiến độ ở địa chỉ cũ không tự đi theo: bố mẹ vào <b>Góc phụ huynh → 🔗 Liên kết chuyển tiến độ</b>, lưu liên kết lại rồi mở ở địa chỉ mới.</span><button class="soft small" id="mvX" aria-label="Đóng">✕</button></div>` : ''}
     <div class="sgrid">${Object.entries(SUBJECTS).map(([k, s]) => `<button class="scard" data-sub="${k}" style="--c:${s.color}">${k === nx && S.balDay !== today() ? '<span class="rib">Nên học tiếp</span>' : ''}<span class="ic">${s.icon}</span><b>${s.name}</b><small>${sub[k]}</small></button>`).join('')}</div>
     <div class="row2"><button class="soft" id="stk">🏆 Bộ sưu tập${canBuy() ? ' <span class="dot">🎁</span>' : ''}</button><button class="soft" id="guide">📘 Hướng dẫn</button>${canFull() ? '<button class="soft" id="fsb">⛶ Toàn màn hình</button>' : ''}<button class="soft" id="setup">📲 Cài đặt & giọng đọc${!voiceOk().en || !voiceOk().vi ? ' <span class="dot">🔇</span>' : ''}</button><button class="soft" id="about">ℹ️ Giới thiệu</button><button class="soft" id="par">👨‍👩‍👦 Góc phụ huynh${needBackup() ? ' <span class="dot">🔔</span>' : ''}</button></div>`);
   $$('[data-sub]').forEach(b => b.onclick = () => enterSubj(b.dataset.sub));
   if (!S.gradeSet && !document.querySelector('.overlay') && !/^#chuyen=/.test(location.hash)) askGrade();
   $('#stk').onclick = () => stickers(home); $('#par').onclick = parentGate; $('#buddy').onclick = () => pickBuddy(home); if ($('#fsb')) $('#fsb').onclick = toggleFull;
   if ($('#tipX')) $('#tipX').onclick = () => { S.tipInstall = 1; save(); $('#tipIn').remove(); };
-  if ($('#mvX')) $('#mvX').onclick = () => { S.moveTip = 1; save(); $('#mvIn').remove(); };
   $('#guide').onclick = guideEN; $('#about').onclick = aboutApp; $('#setup').onclick = () => setupGuide(home);
   onHome = true; restoreTo(SCR.home || 0); fabKid();
 }
@@ -4293,7 +4291,7 @@ function askGrade() {
   o.querySelectorAll('[data-gg]').forEach(b => b.onclick = () => { S.settings.grade = +b.dataset.gg; S.gradeSet = 1; save(); o.remove(); maG = 0; viG = 0; home(); if (!S.buddy) pickBuddy(home); });
 }
 /* ---------- Cài đặt, giọng đọc, chuyển máy (hướng dẫn cho phụ huynh) ---------- */
-const WEB_URL = 'https://future-edu-vn.github.io/bevuihoc/';
+const WEB_URL = 'https://dangngocson.com/bevuihoc/';
 const APK_URL = 'https://github.com/future-edu-vn/bevuihoc/releases/latest';
 const TTS_PLAY = 'https://play.google.com/store/apps/details?id=com.google.android.tts';
 function devKind() {
@@ -4405,7 +4403,7 @@ function aboutApp() {
     <ul><li>Ứng dụng được cung cấp miễn phí, “như hiện có”, không bảo đảm không có lỗi. Bố mẹ nên đồng hành cùng con khi học.</li>
     <li>Mã nguồn: giấy phép MIT. Nội dung câu hỏi: giấy phép CC BY-NC 4.0 (được dùng lại cho mục đích phi thương mại, ghi nguồn).</li>
     <li>Không được dùng ứng dụng hoặc nội dung để bán, gắn quảng cáo, hoặc giả danh người phát triển.</li></ul>
-    <p><a href="https://future-edu-vn.github.io/bevuihoc/chinh-sach-rieng-tu.html" target="_blank" rel="noopener">Chính sách quyền riêng tư (bản đầy đủ)</a></p>
+    <p><a href="https://dangngocson.com/bevuihoc/chinh-sach-rieng-tu.html" target="_blank" rel="noopener">Chính sách quyền riêng tư (bản đầy đủ)</a></p>
     <p class="muted">Phiên bản: ${APP_VERSION}</p></div>`, home);
 }
 /* ---------- hướng dẫn cho con ---------- */
@@ -4475,12 +4473,14 @@ async function zip(str, inflate) {
   const CS = inflate ? window.DecompressionStream : window.CompressionStream; if (!CS) return null;
   const st = new Blob([str]).stream().pipeThrough(new CS('deflate-raw')); return new Uint8Array(await new Response(st).arrayBuffer());
 }
-async function moveLink() {
-  const data = Object.assign({}, S); delete data.parentPw; delete data._ps; delete data.updSkip; delete data.updAt; delete data.seenBuild; delete data.moveTip;
+async function buildMoveUrl(base) {
+  const data = Object.assign({}, S); delete data.parentPw; delete data._ps; delete data.updSkip; delete data.updAt; delete data.seenBuild; delete data.moveTip; delete data.movedAt;
   const json = JSON.stringify(data), z = await zip(json).catch(() => null);
-  const tok = z ? 'z' + b64u(z) : 'j' + b64u(new TextEncoder().encode(json));
+  return base + '#chuyen=' + (z ? 'z' + b64u(z) : 'j' + b64u(new TextEncoder().encode(json)));
+}
+async function moveLink() {
   const base = OLD_HOST || window.IS_APK || !/^https?:$/.test(location.protocol) ? NEW_HOME : location.origin + location.pathname;
-  const url = base + '#chuyen=' + tok;
+  const url = await buildMoveUrl(base);
   let done = false;
   if (navigator.share) { try { await navigator.share({ title: 'Tiến độ ' + APP_NAME_SHORT, text: 'Mở liên kết này để nhận tiến độ học của con', url }); done = true; } catch (e) { if (e && e.name === 'AbortError') return; } }
   if (!done) { try { await navigator.clipboard.writeText(url); toast('Đã sao chép liên kết. Dán vào Zalo hoặc Ghi chú để lưu lại', 'ok'); } catch (e) { prompt('Sao chép liên kết này:', url); } }
@@ -4500,6 +4500,21 @@ async function receiveLink() {
   ov.querySelector('#mvOk').onclick = () => { ov.remove(); if (applyBackup(json)) { S.gradeSet = S.gradeSet || 3; save(); toast('Đã nhận tiến độ', 'ok'); home(); } else toast('Liên kết chuyển tiến độ không hợp lệ', 'no'); };
 }
 setTimeout(receiveLink, 400);
+/* Địa chỉ cũ future-edu-vn.github.io/bevuihoc: máy chưa có tiến độ thì sang thẳng địa chỉ mới;
+   có tiến độ thì mời mang theo (1 lần bấm). Đã chuyển rồi thì lần sau tự sang địa chỉ mới. */
+async function moveHome() {
+  if (!OLD_HOST) return;
+  const hasData = Object.keys(S.p || {}).length > 0 || (+S.stars || 0) > 0;
+  if (!hasData || S.movedAt) { location.replace(NEW_HOME); return; }
+  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 6000); await fetch(NEW_HOME + 'manifest.json', { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: ac.signal }); } catch (e) { return; }
+  if (document.querySelector('#mvGo')) return;
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  ov.innerHTML = `<div class="box"><div class="emo">🏠</div><h2>App đã có địa chỉ mới</h2><p>Từ nay mở app tại <b>dangngocson.com/bevuihoc</b>. Bấm nút dưới đây để mang theo sao, nhãn dán và tiến độ của con.</p><div class="row2"><button class="primary" id="mvGo">🎒 Chuyển ngay</button><button class="soft" id="mvLater">Để sau</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#mvLater').onclick = () => ov.remove();
+  ov.querySelector('#mvGo').onclick = async () => { const url = await buildMoveUrl(NEW_HOME); S.movedAt = Date.now(); save(); location.href = url; };
+}
+setTimeout(moveHome, 1200);
 /* ---------- Bản APK: báo bản mới và "Có gì mới" ---------- */
 const UPD_API = 'https://api.github.com/repos/future-edu-vn/bevuihoc/releases/latest';
 const APKI = window.APK_INFO || null;               /* do prepare-web.js chèn khi đóng gói APK */

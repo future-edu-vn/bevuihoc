@@ -3,7 +3,7 @@
 Ứng dụng luyện tập **Toán, Tiếng Việt, Tiếng Anh lớp 1–5** cho học sinh tiểu học, chủ đề bám theo chương trình
 bộ sách Kết nối tri thức với cuộc sống và Tiếng Anh Global Success.
 
-- **Dùng trên web:** https://future-edu-vn.github.io/bevuihoc/ (mở trên iPad/điện thoại → Thêm vào Màn hình chính)
+- **Dùng trên web:** https://dangngocson.com/bevuihoc/ (mở trên iPad/điện thoại → Thêm vào Màn hình chính)
 - **Android:** tải tệp `.apk` ở mục [Releases](https://github.com/future-edu-vn/bevuihoc/releases)
 - 4 trò chơi vận động (câu cá, bắn bóng bay, đập chuột chũi, đua xe) dùng chung kho câu hỏi của từng bài.
 - Miễn phí, không quảng cáo, không tài khoản, chạy được khi mất mạng.
